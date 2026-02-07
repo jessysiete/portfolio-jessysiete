@@ -1,0 +1,39 @@
+[
+{
+  "id": "identifier",
+  "date": "2026-01-22",
+  "type": "improvements",
+  "tags": ["actions", "copilot"],
+  "title": "Changelog entry title",
+  "body": "Description of the changelog entry, including details about the improvements made and any relevant context or information.",
+  "link": "https://example.com/link-to-more-info"
+  // additional fields can be added as needed, such as "author", "related-issues", etc.
+  // the "id" field can be used to uniquely identify each changelog entry, and the "type" field can be used to categorize entries (e.g., "bug fix", "new feature", "improvement", etc.)
+},
+  {
+    "version": "2.2.0",
+    "date": "2026-01-22",
+    "title": "Portfolio v2",
+    "highlights": [
+      "Project pages refined",
+      "Design system pass",
+      "Content and layout polish"
+    ],
+    "url": "https://v2.jessysiete.com"
+  },
+  {
+  "version": "2.0.0",
+  "date": "2026-01-22",
+  "name": "Portfolio v2",
+  "type": "major",
+  "highlights": [
+    "Project pages: Pantone 14K, The Pintern",
+    "Performance + layout refinements",
+    "Resume PDF published"
+  ],
+  "links": {
+    "site": "https://v2.jessysiete.com",
+    "tag": "v2.0.0"
+  }
+}
+]

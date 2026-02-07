@@ -1,11 +1,7 @@
 import "./ProjectsPage.css";
-import { Link } from "react-router-dom";
-import PantoneCard from "../../components/ProjectCard/Pantone14k/PantoneCard";
-import PinternCard from "../../components/ProjectCard/Pintern/PinternCard";
-import GraphicsCard from "../../components/ProjectCard/Graphics/GraphicsCard";
-import SimonCard from "../../components/ProjectCard/Simon/SimonCard";
-import TextilesCard from "../../components/ProjectCard/Textiles/TextilesCard";
-import GalleryCard from "../../components/ProjectCard/Gallery/GalleryCard";
+import Case1Card from "../../components/CaseStudyCard/Case1/Case1Card";
+import Case2Card from "../../components/CaseStudyCard/Case2/Case2Card";
+import Case3Card from "../../components/CaseStudyCard/Case3/Case3Card";
 
 export default function ProjectsPage() {
   return (
@@ -14,42 +10,41 @@ export default function ProjectsPage() {
         <br />
         <br />
         <div className="projects-page">
-          {/* <div className="page-marker-projects"></div> */}
-          {/* <h1 className="heading">Personal Projects</h1> */}
+        <header className="ProjectsHeader">
+          <h1 className="Heading--2">
+            <span>Case Studies</span>
+          </h1>
+          {/* <div className="SocialLinks">
+            <a
+              href="https://v1.jessysiete.com/"
+              className="LinkMono LinkMono--muted LinkUnderline"
+              target="_blank"
+              rel="noreferrer"
+            > Version 1 -
+            </a>
+            <a
+              href="https://v2.jessysiete.com/"
+              className="LinkMono LinkMono--muted LinkUnderline"
+              target="_blank"
+              rel="noreferrer"
+            > - Version 2 -
+            </a>
+          </div> */}
+        </header>
           <p className="projects-about">
-            In my downtime, I’m usually in one of two modes: designing or
-            building things with my hands (sometimes both at once). I thrive in
-            that sweet spot between form and function, whether I’m prototyping
-            with a laser cutter, writing code, or shaping wood into something
-            useful and beautiful. My background in operations and industrial
-            design informs every step of my process, from UX thinking to
-            hands-on fabrication.
-            <br />
-            <br /> Alongside my work in product operations, I’ve explored laser
-            cutting, woodworking, and graphic design, and even launched a small
-            e-commerce business where I handled everything from product design
-            to branding, photography, and packaging. In 2024, I stepped into web
-            development and built this portfolio from the ground up—coding in
-            VSCode and deploying directly from the command line.
-            <br />
-            <br /> For me, creativity lives at the intersection of the tactile
-            and the technical. I love turning thoughtful ideas into real,
-            tangible things—and I’m excited to bring that same energy into a
-            design-driven, tech-forward role. 👩🏼‍💻✨
+            My Technical Product background, Product Operations experience, and love of Human-Centered design all come together in these case studies. Each one is a deep dive into a project I’ve worked on, sharing the process, challenges, and outcomes. <br />
+            👩🏼‍💻✨
           </p>
           <section className="projects-grid">
             <div className="one">
-              <PantoneCard />
+              <Case1Card />
             </div>
             <div className="two">
-              <PinternCard />
+                <Case2Card />
             </div>
-            <div className="four">
-              <SimonCard />
+            <div className="three">
+                <Case3Card />
             </div>
-            {/* <div className="three"><GraphicsCard /></div>
-        <div className="five"><TextilesCard /></div>
-        <div className="six"><GalleryCard /></div> */}
           </section>
         </div>
         <br />

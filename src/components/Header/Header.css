@@ -1,11 +1,9 @@
 .Header {
-  display: inline-flex;
+  display: flex;
   flex-direction: row;
   height: 47px;
-  width: 100%;
   padding: 0 0;
   position: fixed;
-  margin-top: -1px;
   z-index: 1000;
   background-color: var(--background-color);
 }

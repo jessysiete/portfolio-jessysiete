@@ -1,10 +1,11 @@
 /* === Mobile First (Default) === */
 .portfolio-page {
-  max-width: 100%;
+  /* max-width: 100%; */
 gap: 1rem;
 font-size: 1rem;
 padding-top: 48px;
-}
+    /* margin-left: 260px; */
+  } 
 
 /* .page-marker-home {
   background-color: var(--logo-fill);

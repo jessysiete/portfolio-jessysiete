@@ -4,6 +4,7 @@ import HeroSection from "../HeroSection/HeroSection";
 import GitHubSection from "../GitHubProfileSection/GitHubProfileSection";
 import ProjectsPage from "../ProjectsPage/ProjectsPage";
 import WidgetsPage from "../WidgetsPage/WidgetsPage";
+import ChangelogPage from "../ChangelogPage/ChangelogPage";
 export default function HomePage() {
   return (
     <>
@@ -29,6 +30,14 @@ export default function HomePage() {
         <br />
         <br />
         <WidgetsPage />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <ChangelogPage />
+        <br />
+        <br />
         <br />
         <br />
         <p className='bottom-text'>

@@ -35,11 +35,13 @@
   --pintern-logo-fill: #799AFA;
   --contact-button-color: #2d3e90;
   --link-color-opposite: #4e6851;
-
   --background-image: radial-gradient(circle, #4a4a4a 1px, rgba(163, 163, 163, 0) 1px);
   --project-page-title-bar: rgb(67, 67, 67);
 
 }
+
+
+
 
 body {
   width: 100%;
@@ -51,13 +53,31 @@ body {
   transition: var(--background-color) 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
-.App-body {
-   display: flex;
-   flex-direction: column;
-   /* align-items: center; */
-   width: 100%;
-   /* min-height: 1000px; */
-   /* margin: 140; */
+
+.App-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  height: 100vh;
+
+}
+
+.App-sidebar {
+  /* background: linear-gradient(180deg, #020617 0, #020617 50%, #020617 100%); */
+  border-right: 1px solid var(--border-subtle);
+  padding: 40px 22px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  top: 0;
+  /* height: 100%; */
+}
+
+.App-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* margin-left: 260px; */
+  
   } 
   
   

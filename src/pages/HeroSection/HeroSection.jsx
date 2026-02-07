@@ -9,11 +9,15 @@ export default function HeroPage() {
       <div className="home-page">
         <div className="content-home">
           <div className="intro-home">
-            <strong className="intro-home-heading">Hello, my name is Jessica</strong>
-            Welcome to my online space where I feature my coding and offline
-            projects. As a committed life-long learner, I'm passionate about
-            filling my curiosities and interests with knowledge and deliberate
-            practice. 
+            <strong className="intro-home-heading">Hello, my name is <select>
+              <option value="Jessica">Jessica</option>
+              <option value="Jessica">Jessy</option>
+              <option value="Jessica">Jess</option>
+              </select><br />
+              {/* Jessica */}
+Welcome to my online space.
+              </strong>
+        
             </div>
           
           <div className="tech-stack" aria-label="list of skills that Jessica Mendez provides">
