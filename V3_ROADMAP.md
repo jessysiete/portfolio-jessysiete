@@ -1,0 +1,1292 @@
+[<!-- markdownlint-disable MD033 MD041 -->
+
+<div align="center">
+
+# `jessysiete.com` — V3 Overhaul Roadmap
+
+**Portfolio Redesign & Full-Stack Expansion**
+
+[![Status](https://img.shields.io/badge/status-in%20progress-blue)](#)
+[![Branch](https://img.shields.io/badge/branch-v3-purple)](#)
+[![React](https://img.shields.io/badge/react-18.2-61dafb?logo=react)](#)
+[![Vite](https://img.shields.io/badge/vite-6.2-646cff?logo=vite)](#)
+[![License](https://img.shields.io/badge/license-private-lightgrey)](#)
+
+</div>
+
+---
+
+> [!NOTE]
+> This document serves as the single source of truth for the **V3 portfolio overhaul**. Each work item is structured as a draft Jira ticket — ready to be imported into a project board or referenced in the site's own changelog. Updated **2026-11-21**.
+>
+> **Latest:** EPIC-07 (Styling System Refresh) is complete. The design-token architecture (JS7-701), the full component migration (JS7-702), and a new browsable design-system reference + Figma tokens (JS7-704) have shipped on `v3`. Nineteen stylesheets now consume semantic tokens; several latent CSS bugs were fixed in passing.
+>
+> **Next up:** 🎯 **EPIC-05 — Changelog System** (JS7-501 → 502 → 503), then the JS7-703 responsive pass and the Phase 3 backend. New tickets JS7-104 (nav → detail-page route mismatch) and JS7-105 (junk dependencies) were raised during the styling work.
+
+---
+
+## Table of Contents
+
+- [Release Timeline](#-release-timeline)
+- [Architecture Overview](#-architecture-overview)
+- [Current State Audit](#-current-state-audit)
+- [Epic Breakdown](#-epic-breakdown)
+  - [EPIC-01: App & Routing Cleanup](#epic-01--app--routing-cleanup)
+  - [EPIC-02: Navigation Overhaul](#epic-02--navigation-overhaul)
+  - [EPIC-03: Homepage Positioning & Messaging](#epic-03--homepage-positioning--messaging)
+  - [EPIC-04: Projects vs Widgets IA](#epic-04--projects-vs-widgets-information-architecture)
+  - [EPIC-05: Changelog System](#epic-05--changelog-system)
+  - [EPIC-06: Admin & Full-Stack Expansion](#epic-06--admin--full-stack-expansion)
+  - [EPIC-07: Styling System Refresh](#epic-07--styling-system-refresh)
+- [Dependency Graph](#-dependency-graph)
+- [Definition of Done](#-definition-of-done)
+- [Changelog Draft Entries](#-changelog-draft-entries)
+
+---
+
+## 🗓 Release Timeline
+
+| Phase | Target | Milestone | Status |
+|:------|:-------|:----------|:------:|
+| **Phase 0** | Q2 2026 | Audit, cleanup, routing foundation | `✅ Done` |
+| **Phase 1** | Q2 2026 | Nav + Homepage + IA restructure | `✅ Done` |
+| **Phase 2** | Q3 2026 | Styling refresh `✅` · Changelog system `⚪` | `🟡 In Progress` |
+| **Phase 3** | Q4 2026 | Admin panel + full-stack backend | `⚪ Planned` |
+| **Phase 4** | Q4 2026 | Polish, testing, launch | `⚪ Planned` |
+
+---
+
+## 🏗 Architecture Overview
+
+```
+jessysiete.com (v3)
+├── Frontend ─────── React 18 + Vite 6 + React Router 7
+├── Styling ──────── Design tokens ✅ src/styles/tokens.css + DTCG tokens.json (Figma)
+├── Data ─────────── Local JSON (→ API / CMS in Phase 3)
+├── API Layer ────── GitHub REST via Octokit (→ Express/Node backend)
+├── Hosting ──────── Static (→ Full-stack deploy target TBD)
+└── Theme ────────── Light/Dark with CSS custom properties
+```
+
+### Current File Map
+
+<details>
+<summary><strong>Click to expand project tree</strong></summary>
+
+```
+src/
+├── index.jsx                          # BrowserRouter entry
+├── index.css                          # Global resets, scrollbar hiding
+├── styles/                            # ✨ NEW — design-token system (JS7-701)
+│   ├── tokens.css                     # Semantic CSS custom properties (light + dark)
+│   ├── tokens.json                    # W3C DTCG tokens for Figma (Tokens Studio)
+│   └── FIGMA_IMPORT.md                # Figma import guide
+├── pages/
+│   ├── App/
+│   │   ├── App.jsx                    # Shell: sidebar + <Routes>
+│   │   └── App.css                    # @import tokens.css; legacy vars bridged
+│   ├── Home/HomePage.jsx              # Single-page scroll (all sections)
+│   ├── HeroSection/HeroSection.jsx    # Positioning + categorized skills
+│   ├── GitHubProfileSection/          # Live GitHub profile (raw fetch)
+│   ├── AboutSection/                  # ✨ Wraps the GitHub section
+│   ├── ProjectsPage/ProjectsPage.jsx  # Case study WorkCards
+│   ├── WidgetsPage/WidgetsPage.jsx    # Widget WorkCards
+│   ├── ChangelogPage/ChangelogPage.jsx# Filters UI (data wiring pending — JS7-501)
+│   ├── NotFoundPage/                  # ✨ 404 page (JS7-101)
+│   └── ProjectDetailPage/
+│       ├── PantonePage/               # Pantone 14K deep dive
+│       ├── PinternPage/               # The Pintern deep dive
+│       └── SimonPage/                 # Virtual Simon deep dive
+├── components/
+│   ├── Nav/Nav.jsx                    # IntersectionObserver sidebar / drawer / dot-rail
+│   ├── Breadcrumb/                    # ✨ Auto route trail (JS7-203)
+│   ├── ScrollRedirect/               # ✨ Navigate-then-scroll helper
+│   ├── Footer/Footer.jsx             # Desktop footer (content WIP)
+│   ├── Toggle/Toggle.jsx             # Theme switcher (defaults to dark)
+│   ├── ChangelogFilters/             # Type/tag filter dialog
+│   └── WorkCard/                      # ✨ Unified card (replaced 9 card components — JS7-402)
+└── data/
+    ├── work.js                        # CASE_STUDIES + WIDGETS
+    ├── changelog.json                 # 2 entries + template comment (JS7-501)
+    └── releases.json
+```
+
+> Removed since the last map: `Header/`, `Contact/`, `ButtonCloseProject/`, `CaseStudyCard/`, and the nine `ProjectCard/` variants (JS7-103, JS7-402).
+
+</details>
+
+---
+
+## 🔍 Current State Audit
+
+> [!WARNING]
+> The following issues were identified during codebase analysis. Each is addressed by a ticket below.
+
+| # | Finding | Severity | Ticket |
+|:-:|:--------|:--------:|:------:|
+| 1 | `/*` catch-all route placed **before** specific routes — may shadow paths | `High` | JS7-101 |
+| 2 | Homepage uses `<br />` tags (×20+) for section spacing instead of CSS | `Medium` | JS7-301 |
+| 3 | ChangelogPage renders **widget cards** instead of actual changelog entries | `High` | JS7-501 |
+| 4 | ChangelogFilters tags are GitHub's defaults (Copilot, Actions, etc.) — not portfolio-relevant | `Medium` | JS7-502 |
+| 5 | WidgetsPage contains 15+ trailing `<br />` tags | `Low` | JS7-102 |
+| 6 | 6 unused ProjectCard components still in tree (Pantone, Pintern, Simon, Graphics, Textiles, Gallery) | `Low` | JS7-103 |
+| 7 | `Header` component imported but commented out | `Low` | JS7-103 |
+| 8 | `Contact` component exists but is never used | `Low` | JS7-103 |
+| 9 | Nav scroll detection uses DOM manipulation instead of React state | `Medium` | JS7-201 |
+| 10 | `changelog.json` has a template entry with JS comments (invalid JSON) | `High` | JS7-501 |
+| 11 | Nav links to `/projects/case1\|case2\|case3`, but routes only exist for `pantone14k`/`the-pintern`/`virtual-simon` → those clicks 404 | `High` | JS7-104 |
+| 12 | `package.json` carries junk deps (`"24"`, `"node"`) from accidental installs | `Low` | JS7-105 |
+
+> [!NOTE]
+> Findings 1–9 are resolved (Phases 0–1). Finding 10 remains open under JS7-501. Findings 11–12 were surfaced during the EPIC-07 styling work.
+
+---
+
+## 📋 Epic Breakdown
+
+### EPIC-01 — App & Routing Cleanup
+
+> **Goal:** Establish a clean, scalable routing foundation for all V3 features.
+
+---
+
+<details>
+<summary><strong>JS7-101</strong> | 🔴 High | Route Order & Catch-All Fix | <code>3 pts</code></summary>
+
+#### JS7-101: Fix route ordering and catch-all behavior
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🐛 Bug` |
+| **Priority** | `🔴 High` |
+| **Story Points** | `3` |
+| **Component** | `src/pages/App/App.jsx` |
+| **Sprint** | Phase 0 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+The `/*` catch-all `<Navigate to="/" />` is the **first** `<Route>` in the `<Routes>` block. In React Router v7, route matching is ranked, so this likely works — but it's fragile and breaks the convention of placing catch-alls last. The `/projects` redirect to `/#projects` also doesn't work as expected since hash navigation from a different route requires scroll logic.
+
+**Acceptance Criteria**
+
+- [ ] Move `/*` catch-all to the **last** position in `<Routes>`
+- [ ] Replace `<Navigate to="/#projects" />` with a component that navigates home *then* scrolls to `#projects`
+- [ ] Verify all routes resolve correctly: `/`, `/widgets`, `/changelog`, `/projects/*`
+- [ ] Add a proper 404 page component (even if minimal)
+- [ ] Remove commented-out route stubs (`/github`, `/resume`) or convert to planned items
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-102</strong> | 🟡 Medium | Remove Spacer Markup Antipatterns | <code>2 pts</code></summary>
+
+#### JS7-102: Replace `<br />` spacers with CSS gap/margin system
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🔧 Tech Debt` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `2` |
+| **Components** | `HomePage.jsx`, `WidgetsPage.jsx`, `ProjectsPage.jsx` |
+| **Sprint** | Phase 0 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+Multiple pages use chains of `<br />` tags for vertical spacing. `HomePage.jsx` has 5 sets of `<br>×5` between sections. `WidgetsPage.jsx` has 15+ trailing `<br />` tags. This makes spacing inconsistent and impossible to manage with responsive breakpoints.
+
+**Acceptance Criteria**
+
+- [ ] Remove all `<br />` spacer chains from page components
+- [ ] Define CSS utility class or section spacing variable (e.g., `--section-gap: 6rem`)
+- [ ] Apply consistent spacing via `gap`, `margin`, or `padding` on section containers
+- [ ] Verify spacing looks correct at all breakpoints (mobile, tablet, desktop)
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-103</strong> | 🟢 Low | Dead Code & Unused Component Cleanup | <code>2 pts</code></summary>
+
+#### JS7-103: Remove unused components and dead imports
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🧹 Cleanup` |
+| **Priority** | `🟢 Low` |
+| **Story Points** | `2` |
+| **Components** | Multiple |
+| **Sprint** | Phase 0 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+Several components exist in the tree but are never rendered:
+
+| Component | Path | Status |
+|:----------|:-----|:------:|
+| `PantoneCard` | `ProjectCard/Pantone14k/` | Unused |
+| `PinternCard` | `ProjectCard/Pintern/` | Unused |
+| `SimonCard` | `ProjectCard/Simon/` | Unused |
+| `GraphicsCard` | `ProjectCard/Graphics/` | Unused |
+| `TextilesCard` | `ProjectCard/Textiles/` | Unused |
+| `GalleryCard` | `ProjectCard/Gallery/` | Unused |
+| `Header` | `components/Header/` | Commented out |
+| `Contact` | `components/Contact/` | Never imported |
+
+**Acceptance Criteria**
+
+- [ ] Audit each component — confirm no planned V3 use before removing
+- [ ] Delete confirmed dead components and their CSS files
+- [ ] Remove any orphaned imports or commented-out references
+- [ ] Verify build completes with no warnings
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-104</strong> | 🔴 High | Fix Nav → Detail-Page Route Mismatch | <code>2 pts</code></summary>
+
+#### JS7-104: Align nav links with actual detail-page routes
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🐛 Bug` |
+| **Priority** | `🔴 High` |
+| **Component** | `src/components/Nav/Nav.jsx`, `src/pages/App/App.jsx` |
+| **Sprint** | Phase 2 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+The Case Studies submenu in `Nav.jsx` links to `/projects/case1`, `/projects/case2`, `/projects/case3`, but `App.jsx` only defines routes for `pantone14k`, `the-pintern`, and `virtual-simon`. Every one of those nav clicks falls through to `NotFoundPage`. Surfaced during the EPIC-07 pass.
+
+**Acceptance Criteria**
+
+- [ ] Reconcile nav hrefs with the routes actually registered in `App.jsx`
+- [ ] Decide the canonical slugs (ties into the `/case-studies/*` rename in JS7-401)
+- [ ] Verify every nav link resolves — no silent 404s
+- [ ] Add a smoke test asserting each nav href matches a route
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-105</strong> | 🟢 Low | Remove Junk Dependencies | <code>1 pt</code></summary>
+
+#### JS7-105: Clean accidental entries from package.json
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🧹 Cleanup` |
+| **Priority** | `🟢 Low` |
+| **Component** | `package.json` |
+| **Sprint** | Phase 2 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+`package.json` lists two accidental dependencies — `"24": "^0.0.0"` and `"node": "^25.4.0"` — likely from a mistyped `npm install`. They do nothing and muddy the manifest.
+
+**Acceptance Criteria**
+
+- [ ] Remove `"24"` and `"node"` from `dependencies`
+- [ ] Reinstall and confirm the lockfile updates cleanly
+- [ ] `npm run build` and `npm test` still pass
+
+</details>
+
+---
+
+### EPIC-02 — Navigation Overhaul
+
+> **Goal:** Transform the sidebar nav into a polished, Slack/Jira-inspired navigation system that works across all routes — not just the homepage scroll.
+
+---
+
+<details>
+<summary><strong>JS7-201</strong> | 🔴 High | Refactor Nav to React-Driven State | <code>5 pts</code></summary>
+
+#### JS7-201: Replace DOM-based nav with React state management
+
+| Field | Value |
+|:------|:------|
+| **Type** | `♻️ Refactor` |
+| **Priority** | `🔴 High` |
+| **Story Points** | `5` |
+| **Component** | `src/components/Nav/Nav.jsx` |
+| **Sprint** | Phase 1 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+The current nav uses `document.querySelectorAll` and manual class toggling instead of React state. The `IntersectionObserver` pattern would be more performant than the scroll listener. The nav also only works on the homepage — navigating to `/widgets` or `/changelog` directly leaves the nav with no active state.
+
+**Acceptance Criteria**
+
+- [ ] Replace `document.querySelector` usage with React refs or state
+- [ ] Use `IntersectionObserver` API for section detection (replaces scroll math)
+- [ ] Support active state on **all** routes, not just `/` scroll sections
+- [ ] Maintain the color-coded section marker behavior via React state
+- [ ] Nav links should use React Router `<Link>` or `<NavLink>` for non-home routes
+- [ ] Clicking a nav item on a non-home route should navigate to `/#section`
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-202</strong> | 🟡 Medium | Jira/Slack-Inspired Nav Design | <code>5 pts</code></summary>
+
+#### JS7-202: Redesign sidebar with workspace-style navigation
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `5` |
+| **Component** | `src/components/Nav/` |
+| **Sprint** | Phase 1 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+Evolve the current plain-text sidebar into a **workspace-style** navigation inspired by Jira's left rail and Slack's sidebar. Think: icon + label pairs, collapsible sections, subtle hover states, and a "workspace header" at the top.
+
+**Proposed Structure**
+
+```
+┌─────────────────────────┐
+│  ☰  J. Mendez           │  ← Workspace header
+│     jessysiete.com       │
+├─────────────────────────┤
+│  ◉  Home                 │  ← Section links
+│  ◈  GitHub               │
+│  ◆  Case Studies         │
+│  ◇  Widgets              │
+│  ◎  Changelog            │
+├─────────────────────────┤
+│  ▾  Projects             │  ← Collapsible group
+│     Pantone 14K          │
+│     The Pintern          │
+│     Virtual Simon        │
+├─────────────────────────┤
+│  ☀/☾  Theme Toggle       │  ← Bottom-pinned
+│  📄  Resume              │
+│  ✉  Contact              │
+└─────────────────────────┘
+```
+
+**Acceptance Criteria**
+
+- [ ] Workspace header with name and site URL
+- [ ] Icon + label for each nav item (SVG icons or emoji set)
+- [ ] Collapsible "Projects" submenu listing detail pages
+- [ ] Bottom-pinned utility row (theme, resume, contact)
+- [ ] Hover states: subtle background highlight + scale
+- [ ] Active state: bold text + accent left-border (replaces current marker)
+- [ ] Mobile: collapsed hamburger or bottom tab bar
+- [ ] Smooth transitions on expand/collapse (150ms ease)
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-203</strong> | 🟢 Low | Breadcrumb & Page Context Indicator | <code>2 pts</code></summary>
+
+#### JS7-203: Add breadcrumb trail for detail pages
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🟢 Low` |
+| **Story Points** | `2` |
+| **Component** | New: `src/components/Breadcrumb/` |
+| **Sprint** | Phase 1 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+When a user navigates to `/projects/pantone14k`, there's no context for where they are. Add a simple breadcrumb: `Home / Projects / Pantone 14K` — replacing the current `ButtonCloseProject` (X button) with a more informative pattern.
+
+**Acceptance Criteria**
+
+- [ ] Breadcrumb component that auto-generates from route path
+- [ ] Each segment is a clickable link
+- [ ] Displayed at top of detail pages, above content
+- [ ] Responsive: truncates on mobile with `…` for middle segments
+
+</details>
+
+---
+
+### EPIC-03 — Homepage Positioning & Messaging
+
+> **Goal:** Reframe the homepage from a skills list to a compelling narrative — position Jessica as a technical product professional who builds.
+
+---
+
+<details>
+<summary><strong>JS7-301</strong> | 🔴 High | Hero Section Rewrite | <code>5 pts</code></summary>
+
+#### JS7-301: Redesign hero with positioning statement and narrative
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🔴 High` |
+| **Story Points** | `5` |
+| **Component** | `src/pages/HeroSection/HeroSection.jsx` |
+| **Sprint** | Phase 1 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+The current hero has a name dropdown and a flat skills grid. It doesn't communicate **what Jessica does** or **what makes her unique**. The `<select>` for name variants is playful but may confuse visitors as the primary interaction.
+
+**Proposed Hero Structure**
+
+```
+┌──────────────────────────────────────────────┐
+│                                              │
+│  Jessica Mendez                              │
+│  ─────────────────                           │
+│  Technical Product × Full-Stack Developer    │
+│                                              │
+│  I build tools, systems, and experiences     │
+│  at the intersection of product thinking     │
+│  and engineering craft.                      │
+│                                              │
+│  [View Case Studies]  [GitHub]  [Resume]     │
+│                                              │
+└──────────────────────────────────────────────┘
+```
+
+**Acceptance Criteria**
+
+- [ ] Clear positioning headline: role + value proposition
+- [ ] 1–2 sentence narrative bio (replace raw skills dump)
+- [ ] CTA buttons linking to key sections
+- [ ] Skills grid moved **below** the narrative or into a collapsible/tabbed area
+- [ ] Retain the name variant easter egg in a subtler way (tooltip or hover)
+- [ ] Decorative shapes either purposeful (section dividers) or removed
+- [ ] Responsive: stacks vertically on mobile, reads naturally
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-302</strong> | 🟡 Medium | Skills & Tech Stack Reorganization | <code>3 pts</code></summary>
+
+#### JS7-302: Categorize and redesign skills presentation
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `3` |
+| **Component** | `src/pages/HeroSection/HeroSection.jsx` |
+| **Sprint** | Phase 1 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+The current skills list is a flat `<ul>` of 25 items with no categorization. Group by domain for scannability:
+
+| Category | Skills |
+|:---------|:-------|
+| **Languages** | HTML5, CSS3, JavaScript, Python, SQL |
+| **Frameworks** | React, NextJS, NodeJS, ExpressJS, Vite |
+| **Styling** | TailwindCSS, Bootstrap |
+| **Data & APIs** | GraphQL, MongoDB |
+| **DevOps** | Git, Heroku, Docker |
+| **Design** | Figma |
+| **Product & Ops** | Jira, Confluence, Asana, Lattice, Zendesk, Salesforce, Hubspot |
+
+**Acceptance Criteria**
+
+- [ ] Skills data extracted to a structured JSON/JS object
+- [ ] Rendered as categorized groups (cards, columns, or tabs)
+- [ ] Each skill optionally shows an icon (favicon-style or simple SVG)
+- [ ] Scannable at a glance — no more than 6–8 items visible per category
+- [ ] Consider a "primary" vs "familiar with" distinction
+
+</details>
+
+---
+
+### EPIC-04 — Projects vs Widgets Information Architecture
+
+> **Goal:** Create a clear mental model for visitors: **Case Studies** = professional narrative work, **Widgets** = playful builds & experiments.
+
+---
+
+<details>
+<summary><strong>JS7-401</strong> | 🔴 High | Define & Document the IA Model | <code>3 pts</code></summary>
+
+#### JS7-401: Establish Projects vs Widgets taxonomy
+
+| Field | Value |
+|:------|:------|
+| **Type** | `📐 Architecture` |
+| **Priority** | `🔴 High` |
+| **Story Points** | `3` |
+| **Component** | Cross-cutting |
+| **Sprint** | Phase 1 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+Currently, the distinction between "Projects" (Case Studies) and "Widgets" is unclear to visitors. The labels overlap and the detail pages (`/projects/pantone14k`) are creative builds, not the case studies shown in the grid. Proposed taxonomy:
+
+```
+📂 WORK
+├── 📋 Case Studies         (Professional — process, challenges, outcomes)
+│   ├── Inbox → Insight
+│   ├── Global Marketing Gap
+│   └── Single Source of Truth
+│
+└── 🧪 Builds / Widgets    (Personal — code, craft, experiments)
+    ├── Pantone 14K Pendant
+    ├── The Pintern
+    ├── Virtual Simon
+    └── (future widgets...)
+```
+
+**Acceptance Criteria**
+
+- [ ] Document the IA model (this ticket)
+- [ ] Consistent naming in nav, headings, and routes
+- [ ] Each category has a distinct visual treatment (color, icon, card style)
+- [ ] Route structure reflects taxonomy: `/case-studies/*`, `/builds/*`
+- [ ] Card components unified: one `<WorkCard>` with a `type` prop
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-402</strong> | 🟡 Medium | Unified Card Component | <code>5 pts</code></summary>
+
+#### JS7-402: Build a single configurable card component
+
+| Field | Value |
+|:------|:------|
+| **Type** | `♻️ Refactor` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `5` |
+| **Component** | `src/components/` |
+| **Sprint** | Phase 1 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+There are currently **9 separate card components** (3 CaseStudy + 3 Project + 3 unused). Replace with a single `<WorkCard>` driven by data:
+
+```jsx
+<WorkCard
+  type="case-study"          // or "widget"
+  title="From Inbox Chaos to Structured Insight"
+  subtitle="Product Ops & Process Design"
+  tags={["process", "operations"]}
+  image="/assets/images/..."
+  href="/case-studies/inbox-insight"
+/>
+```
+
+**Acceptance Criteria**
+
+- [ ] Single `WorkCard` component with props for all variants
+- [ ] Visual distinction by `type` (color accent, badge, icon)
+- [ ] Card data extracted to JSON or JS config file
+- [ ] Grid layouts consume the same component
+- [ ] Old individual card components deleted after migration
+
+</details>
+
+---
+
+### EPIC-05 — Changelog System
+
+> **Goal:** Build a working changelog that filters, displays entries from data, and serves as a portfolio piece demonstrating product thinking.
+
+---
+
+<details>
+<summary><strong>JS7-501</strong> | 🔴 High | Changelog Data Model & Rendering | <code>5 pts</code></summary>
+
+#### JS7-501: Connect changelog to real data and render entries
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🐛 Bug / ✨ Feature` |
+| **Priority** | `🔴 High` |
+| **Story Points** | `5` |
+| **Component** | `src/pages/ChangelogPage/`, `src/data/changelog.json` |
+| **Sprint** | Phase 2 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+The ChangelogPage currently renders **widget cards** (Project1, Project2, Project4) instead of actual changelog entries. The `changelog.json` file has a template with JS comments (invalid JSON) and only 2 real entries. The filter UI exists but isn't wired to data.
+
+**Data Contract (proposed)**
+
+```json
+{
+  "id": "v3.0.0-alpha",
+  "version": "3.0.0-alpha",
+  "date": "2026-04-01",
+  "type": "new-release",
+  "tags": ["routing", "navigation", "styling"],
+  "title": "V3 Overhaul Begins",
+  "body": "Ground-up redesign of portfolio...",
+  "highlights": [
+    "New routing architecture",
+    "Sidebar navigation overhaul",
+    "CSS design token system"
+  ],
+  "links": {
+    "site": "https://jessysiete.com",
+    "branch": "v3"
+  }
+}
+```
+
+**Acceptance Criteria**
+
+- [ ] Fix `changelog.json` — valid JSON, remove template comments
+- [ ] Populate with real entries (v1.0, v2.0, v2.2, v3.0-alpha)
+- [ ] Create `<ChangelogEntry>` component to render a single entry
+- [ ] ChangelogPage maps over data and renders entries (not widget cards)
+- [ ] Entries display: version badge, date, type tag, title, body, highlights
+- [ ] Entries sorted by date descending
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-502</strong> | 🟡 Medium | Wire Changelog Filters to Data | <code>3 pts</code></summary>
+
+#### JS7-502: Connect existing filter UI to changelog entries
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `3` |
+| **Component** | `src/pages/ChangelogPage/`, `src/components/ChangelogFilters/` |
+| **Sprint** | Phase 2 |
+| **Status** | `📋 To Do` |
+| **Blocked By** | JS7-501 |
+
+**Description**
+
+The `ChangelogFilters` component is fully built with type buttons, tag dialog, operator toggle, and clear functionality — but the `onChange` callback is a no-op. The tags are GitHub's defaults and need to be replaced with portfolio-relevant tags.
+
+**Acceptance Criteria**
+
+- [ ] Replace default tags with portfolio-relevant ones:
+
+  | Tag | Label |
+  |:----|:------|
+  | `frontend` | Frontend |
+  | `backend` | Backend |
+  | `design` | Design & Styling |
+  | `routing` | Routing |
+  | `navigation` | Navigation |
+  | `content` | Content |
+  | `devops` | DevOps |
+  | `api` | API Integration |
+  | `accessibility` | Accessibility |
+  | `performance` | Performance |
+
+- [ ] Lift filter state to `ChangelogPage`
+- [ ] Filter entries by `type` (all / new-releases / improvements / fixes)
+- [ ] Filter entries by `tags` with `or` / `and` operator support
+- [ ] Show "No entries match" empty state
+- [ ] Replace GitHub RSS/Twitter links with portfolio-relevant actions
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-503</strong> | 🟢 Low | Changelog RSS Feed | <code>2 pts</code></summary>
+
+#### JS7-503: Generate RSS/Atom feed from changelog data
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🟢 Low` |
+| **Story Points** | `2` |
+| **Sprint** | Phase 2 |
+| **Status** | `📋 To Do` |
+| **Blocked By** | JS7-501 |
+
+**Description**
+
+The filters already have a "Copy RSS feed URL" button. Make it real — generate an RSS feed from the changelog data at build time (Vite plugin or build script).
+
+**Acceptance Criteria**
+
+- [ ] Build-time script generates `public/changelog.xml` from `changelog.json`
+- [ ] Valid RSS 2.0 or Atom feed
+- [ ] RSS URL button copies the actual feed URL
+- [ ] `<link rel="alternate" type="application/rss+xml">` in `index.html`
+
+</details>
+
+---
+
+### EPIC-06 — Admin & Full-Stack Expansion
+
+> **Goal:** Evolve from a static React SPA into a full-stack application with a backend API and admin capabilities — demonstrating backend/DevOps skills.
+
+---
+
+<details>
+<summary><strong>JS7-601</strong> | 🟡 Medium | Backend API Foundation | <code>8 pts</code></summary>
+
+#### JS7-601: Stand up Express/Node API server
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `8` |
+| **Sprint** | Phase 3 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+Add a lightweight backend to serve portfolio data, handle contact form submissions, and manage changelog entries. This demonstrates full-stack capability and unblocks the admin panel.
+
+**Proposed Stack**
+
+```
+┌─────────────────────────────────────────┐
+│  Express.js API                         │
+├──────────┬──────────┬───────────────────┤
+│ /api/    │ /api/    │ /api/             │
+│ changelog│ projects │ contact           │
+├──────────┴──────────┴───────────────────┤
+│  MongoDB (or SQLite for simplicity)     │
+└─────────────────────────────────────────┘
+```
+
+**Acceptance Criteria**
+
+- [ ] Express server with API routes under `/api/`
+- [ ] `GET /api/changelog` — returns changelog entries (JSON)
+- [ ] `GET /api/projects` — returns project data (JSON)
+- [ ] `POST /api/contact` — handles contact form submissions
+- [ ] Environment-based configuration (dev/prod)
+- [ ] CORS configured for frontend origin
+- [ ] Basic error handling middleware
+- [ ] Vite dev server proxies `/api` to Express
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-602</strong> | 🟡 Medium | Admin Dashboard | <code>8 pts</code></summary>
+
+#### JS7-602: Build protected admin panel for content management
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✨ Feature` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `8` |
+| **Sprint** | Phase 3 |
+| **Status** | `📋 To Do` |
+| **Blocked By** | JS7-601 |
+
+**Description**
+
+A simple admin panel at `/admin` (protected by auth) to manage changelog entries, project data, and view contact submissions. Demonstrates CRUD operations, auth, and a polished internal tool.
+
+**Acceptance Criteria**
+
+- [ ] `/admin` route with simple auth gate (password or GitHub OAuth)
+- [ ] Dashboard overview: entry counts, recent submissions
+- [ ] Changelog CRUD: create/edit/delete entries with form UI
+- [ ] Projects CRUD: create/edit/delete with image upload
+- [ ] Contact inbox: view and archive submissions
+- [ ] Responsive admin layout (Jira-inspired)
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-603</strong> | 🟢 Low | Docker & Deployment Pipeline | <code>5 pts</code></summary>
+
+#### JS7-603: Containerize and set up CI/CD
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🔧 DevOps` |
+| **Priority** | `🟢 Low` |
+| **Story Points** | `5` |
+| **Sprint** | Phase 3 |
+| **Status** | `📋 To Do` |
+| **Blocked By** | JS7-601 |
+
+**Description**
+
+Containerize the full-stack app and establish a deployment pipeline. Demonstrates DevOps skills listed in the tech stack (Docker, Heroku).
+
+**Acceptance Criteria**
+
+- [ ] `Dockerfile` for production build (multi-stage: build frontend → serve with Express)
+- [ ] `docker-compose.yml` for local development (app + database)
+- [ ] GitHub Actions workflow: lint → test → build → deploy
+- [ ] Deploy target configured (Heroku, Railway, or Fly.io)
+- [ ] Environment variable management for secrets
+
+</details>
+
+---
+
+### EPIC-07 — Styling System Refresh
+
+> **Goal:** Evolve the CSS into a design token system inspired by Jira and Slack's visual language — dense, functional, and opinionated.
+
+---
+
+<details>
+<summary><strong>JS7-701</strong> | 🔴 High | Design Token System | <code>5 pts</code></summary>
+
+#### JS7-701: Establish CSS design token architecture
+
+| Field | Value |
+|:------|:------|
+| **Type** | `📐 Architecture` |
+| **Priority** | `🔴 High` |
+| **Story Points** | `5` |
+| **Component** | `src/pages/App/App.css`, new `src/styles/` |
+| **Sprint** | Phase 2 |
+| **Status** | `✅ Done` (2026-11-21) |
+
+**Description**
+
+The current theme uses 4 CSS variables in `App.css`. Expand into a full token system:
+
+```css
+/* src/styles/tokens.css */
+
+:root {
+  /* ─── Spacing ─── */
+  --space-xs:   0.25rem;    /*  4px */
+  --space-sm:   0.5rem;     /*  8px */
+  --space-md:   1rem;       /* 16px */
+  --space-lg:   1.5rem;     /* 24px */
+  --space-xl:   2rem;       /* 32px */
+  --space-2xl:  3rem;       /* 48px */
+  --space-3xl:  4rem;       /* 64px */
+
+  /* ─── Typography ─── */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+  --text-3xl:   2rem;
+
+  /* ─── Colors (Light) ─── */
+  --color-bg-primary:    #ebdfcc;
+  --color-bg-secondary:  #e0d4c1;
+  --color-bg-surface:    #f5efe6;
+  --color-text-primary:  #383838;
+  --color-text-secondary:#6b6b6b;
+  --color-text-muted:    #999;
+  --color-accent:        #a1281a;
+  --color-link:          #4e6851;
+  --color-border:        #d4c8b6;
+
+  /* ─── Section Accents ─── */
+  --color-hero:          #17357a;
+  --color-github:        #a1281a;
+  --color-projects:      #4e6851;
+  --color-widgets:       #4f1f50;
+  --color-changelog:     #951297;
+
+  /* ─── Radii ─── */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-full: 9999px;
+
+  /* ─── Shadows ─── */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:  0 2px 8px rgba(0,0,0,0.1);
+  --shadow-lg:  0 4px 16px rgba(0,0,0,0.12);
+
+  /* ─── Transitions ─── */
+  --transition-fast:   150ms ease;
+  --transition-normal: 300ms ease;
+}
+```
+
+**Acceptance Criteria**
+
+- [x] Create `src/styles/tokens.css` with full token set
+- [ ] ~~Create `src/styles/reset.css`~~ — deferred; `index.css` reset left in place for now
+- [x] Migrate existing `App.css` variables to token names (bridged — zero visual change)
+- [x] Dark mode overrides use the same token names (`[theme="dark"]` + `data-theme` + `prefers-color-scheme`)
+- [x] All component CSS files reference tokens (not magic numbers) — see JS7-702
+- [x] Document token usage in a comment block or README
+
+> **✅ Delivered (2026-11-21).** Semantic token layer in `src/styles/tokens.css` (primitives → roles, flipping per theme). Two extras beyond the original scope:
+> - **`src/styles/tokens.json`** — W3C **DTCG** format for Figma (Tokens Studio), plus `FIGMA_IMPORT.md`.
+> - **Contrast corrections baked into the tokens**: light `text-secondary` `#6b6b6b → #5e5e5e` and `text-muted` `#999 → #767676` (the originals failed WCAG AA); dark `text-on-accent` is now ink (light text on the light periwinkle/amber accents failed).
+> - The browsable reference lives in JS7-704.
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-702</strong> | 🟡 Medium | Component-Level Style Refresh | <code>5 pts</code></summary>
+
+#### JS7-702: Apply Jira/Slack aesthetic to all components
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🎨 Design` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `5` |
+| **Component** | All CSS files |
+| **Sprint** | Phase 2 |
+| **Status** | `✅ Done` (2026-11-21) |
+| **Blocked By** | JS7-701 |
+
+**Description**
+
+Apply the Jira + Slack-inspired direction to all components. Key design principles:
+
+| Principle | Implementation |
+|:----------|:---------------|
+| **Dense but readable** | Tighter spacing, smaller text, more content per screen |
+| **Functional color** | Color means something — section, status, type |
+| **Monospace accents** | Code-like labels, version numbers, tags |
+| **Subtle surfaces** | Cards float slightly with `shadow-sm`, borders are light |
+| **Confident typography** | Bold headings, clear hierarchy, no decorative fonts |
+
+**Acceptance Criteria**
+
+- [x] All components use design tokens (no hardcoded values) — 19 stylesheets migrated
+- [x] Cards: subtle shadow, defined border, hover lift
+- [x] Typography: `Inter` for body, `JetBrains Mono` for code/labels
+- [x] Buttons: consistent sizing, states (hover/active/disabled)
+- [x] Links: distinguishable from text, consistent color
+- [x] Section headings: monospace label + title pattern (like Jira's sidebar)
+- [x] Dark mode: all components look intentional (not just inverted)
+
+> **✅ Delivered (2026-11-21).** Migrated: App, WorkCard, Breadcrumb, Nav, Toggle, HeroSection, GitHubProfileSection, ChangelogFilters, ChangelogPage, Footer, NotFoundPage, AboutSection, HomePage, Projects/Widgets pages, and the three ProjectDetail pages. `prefers-reduced-motion` guards added throughout.
+>
+> **Latent bugs fixed in passing:** undefined `--error-color` (GitHub "no profile" banner had no background), `border-left: px solid` (Nav), ChangelogFilters was dark-mode-only (hardcoded white/black `rgba`), `display: absolute` (changelog marker), invalid `transition: var(--background-color)` on `body`, a stray `.` selector (Pantone), and several `opacity` dims that pushed links below AA. Committed as `2eb5c01`.
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-703</strong> | 🟢 Low | Responsive & Mobile Polish | <code>3 pts</code></summary>
+
+#### JS7-703: Responsive refinement pass
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🎨 Design` |
+| **Priority** | `🟢 Low` |
+| **Story Points** | `3` |
+| **Sprint** | Phase 2 |
+| **Status** | `🟡 In Progress` |
+| **Blocked By** | JS7-702 |
+
+**Description**
+
+Ensure the Jira/Slack-inspired design translates well to mobile. The current sidebar needs a mobile strategy — Jira collapses to icons, Slack uses a drawer. Several criteria landed with the JS7-702 migration; the rest remain.
+
+**Acceptance Criteria**
+
+- [x] Sidebar collapses to a bottom dot-rail at `< 768px`, with a slide-in drawer
+- [x] Cards stack single-column on mobile
+- [ ] Typography scales down gracefully (fluid type or breakpoint steps) — only the hero steps today
+- [ ] Touch targets meet 44×44px minimum — dot-rail meets it; audit the rest
+- [ ] Changelog filters scroll horizontally on mobile — currently `overflow: hidden`, needs `auto`
+- [ ] Test on: iPhone SE, iPhone 14, iPad, Desktop (1440px+)
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-704</strong> | 🟡 Medium | Design-System Reference & Figma Tokens | <code>5 pts</code></summary>
+
+#### JS7-704: Publish a browsable design library and Figma token source
+
+| Field | Value |
+|:------|:------|
+| **Type** | `📐 Architecture / 🎨 Design` |
+| **Priority** | `🟡 Medium` |
+| **Component** | `src/styles/`, design-system reference |
+| **Sprint** | Phase 2 |
+| **Status** | `✅ Done` (2026-11-21) |
+| **Blocked By** | JS7-701 |
+
+**Description**
+
+Turn the token system into a shareable, modular **"Workspace" design library** — one browsable reference for both code and Figma, so the system is documented rather than living only in CSS.
+
+**Acceptance Criteria**
+
+- [x] Browsable reference: tokens in both themes, live component gallery, motion, a11y, handoff
+- [x] Nine component families specced (purpose · variants · states · accessibility): Button, Input, Card, Dialog, Tabs, Table, Toast, Badge/Tag, Avatar
+- [x] Figma-ready **DTCG `tokens.json`** importable via the Tokens Studio plugin
+- [x] Full WCAG AA contrast matrix, with failures flagged and corrected
+- [x] Developer handoff: token naming, CSS-variable + React/TS patterns, Figma steps
+
+> **✅ Delivered (2026-11-21).** Forward-looking to the Phase-3 admin panel (Table/Dialog/Toast are specced though not yet on the site). Open decisions flagged in the deliverable: Inter/JetBrains Mono adoption cost, the `theme=` → `data-theme` migration (**JS7-705**), and a dedicated non-brand status scale.
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-705</strong> | 🟢 Low | Standardize the Theme Attribute | <code>2 pts</code></summary>
+
+#### JS7-705: Migrate `theme="dark"` → `data-theme="dark"`
+
+| Field | Value |
+|:------|:------|
+| **Type** | `♻️ Refactor` |
+| **Priority** | `🟢 Low` |
+| **Component** | `src/components/Toggle/Toggle.jsx`, `App.css`, token files |
+| **Sprint** | Phase 2 |
+| **Status** | `📋 To Do` |
+| **Blocked By** | JS7-701 |
+
+**Description**
+
+The site toggles a **non-standard** `theme="dark"` attribute on `<html>`. `tokens.css` already honours both `theme=` and the conventional `data-theme=`, so the migration is low-risk — but standardizing on `data-theme` matches the token spec and tooling conventions.
+
+**Acceptance Criteria**
+
+- [ ] `Toggle.jsx` sets `data-theme` instead of `theme`
+- [ ] Drop the legacy `[theme="dark"]` selectors from `App.css` / `tokens.css`
+- [ ] Verify the toggle, system-preference default, and persistence still work
+- [ ] No flash of wrong theme on load
+
+</details>
+
+---
+
+## 🔗 Dependency Graph
+
+```mermaid
+graph TD
+    A[JS7-101: Route Fix] --> D[JS7-201: Nav Refactor]
+    A --> E[JS7-401: IA Model]
+    B[JS7-102: Remove Spacers] --> G[JS7-701: Design Tokens]
+    C[JS7-103: Dead Code] --> F[JS7-402: Unified Card]
+    D --> H[JS7-202: Nav Design]
+    E --> F
+    E --> I[JS7-301: Hero Rewrite]
+    G --> J[JS7-702: Style Refresh]
+    G --> R[JS7-704: DS Reference + Figma]
+    G --> S[JS7-705: data-theme]
+    J --> K[JS7-703: Responsive]
+    L[JS7-501: Changelog Data] --> M[JS7-502: Wire Filters]
+    L --> N[JS7-503: RSS Feed]
+    O[JS7-601: Backend API] --> P[JS7-602: Admin Panel]
+    O --> Q[JS7-603: Docker/CI]
+```
+
+> [!TIP]
+> **Done:** Phases 0–1, plus EPIC-07 styling (JS7-701, JS7-702, JS7-704).
+> **Next order:** JS7-104 (nav route bug) → JS7-501 → JS7-502 → JS7-503 (Changelog System) → JS7-703 (responsive) → Phase 3: JS7-601 → JS7-602 → JS7-603. Pick up JS7-105 / JS7-705 as cleanup whenever.
+
+---
+
+## ✅ Definition of Done
+
+Every ticket is **done** when:
+
+- [ ] Code compiles with zero warnings (`npm run build`)
+- [ ] Feature works in both light and dark themes
+- [ ] Responsive at all breakpoints (mobile, tablet, desktop)
+- [ ] No regressions in existing functionality
+- [ ] Changelog entry drafted (see below)
+- [ ] Committed to `v3` branch with descriptive message
+
+---
+
+## 📰 Changelog Draft Entries
+
+> These are pre-written changelog entries for completed work. Copy into `changelog.json` as tickets are closed.
+
+<details>
+<summary><strong>v3.0.0-alpha.1</strong> — Foundation</summary>
+
+```json
+{
+  "id": "v3.0.0-alpha.1",
+  "version": "3.0.0-alpha.1",
+  "date": "2026-04-XX",
+  "type": "new-release",
+  "tags": ["routing", "cleanup"],
+  "title": "V3 Foundation — Routing & Cleanup",
+  "body": "Fixed route ordering, removed 20+ spacer <br> tags, deleted 6 unused components. The codebase is now clean and ready for the V3 feature work.",
+  "highlights": [
+    "Route catch-all moved to correct position",
+    "CSS-based section spacing replaces <br> chains",
+    "Dead components and imports removed"
+  ],
+  "links": {
+    "branch": "v3",
+    "tickets": ["JS7-101", "JS7-102", "JS7-103"]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>v3.0.0-alpha.2</strong> — Navigation & IA</summary>
+
+```json
+{
+  "id": "v3.0.0-alpha.2",
+  "version": "3.0.0-alpha.2",
+  "date": "2026-XX-XX",
+  "type": "new-release",
+  "tags": ["navigation", "design", "content"],
+  "title": "V3 Navigation & Information Architecture",
+  "body": "Rebuilt sidebar navigation with workspace-style design. Established clear taxonomy: Case Studies for professional work, Builds for personal projects. Hero section rewritten with positioning statement.",
+  "highlights": [
+    "Jira/Slack-inspired sidebar with collapsible sections",
+    "IntersectionObserver-powered scroll tracking",
+    "Case Studies vs Builds IA established",
+    "Hero section with narrative positioning"
+  ],
+  "links": {
+    "tickets": ["JS7-201", "JS7-202", "JS7-301", "JS7-401", "JS7-402"]
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>v3.0.0-beta.1</strong> — Design System ✅ shipped</summary>
+
+```json
+{
+  "id": "v3.0.0-beta.1",
+  "version": "3.0.0-beta.1",
+  "date": "2026-11-21",
+  "type": "new-release",
+  "tags": ["design", "frontend", "accessibility"],
+  "title": "The Workspace Design System",
+  "body": "A Jira/Slack-inspired design-token system now powers every component. Tokens live in src/styles/tokens.css, ship to Figma as DTCG tokens.json, and are documented in a browsable design-system reference. Nineteen stylesheets migrated; contrast corrected to WCAG AA.",
+  "highlights": [
+    "Semantic design tokens: color (2 themes), type scale, spacing, radii, shadows, motion",
+    "Every component migrated off hardcoded values; several latent CSS bugs fixed",
+    "Figma-ready DTCG tokens + browsable design-system reference",
+    "WCAG AA contrast corrections baked into the palette"
+  ],
+  "links": {
+    "tickets": ["JS7-701", "JS7-702", "JS7-704"],
+    "commit": "2eb5c01"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><strong>v3.0.0-beta.2</strong> — Changelog System (pending JS7-501)</summary>
+
+```json
+{
+  "id": "v3.0.0-beta.2",
+  "version": "3.0.0-beta.2",
+  "date": "2026-XX-XX",
+  "type": "new-release",
+  "tags": ["content", "frontend"],
+  "title": "A Working Changelog",
+  "body": "The changelog now renders real entries from data, with type and tag filtering and an RSS feed. (Meta: this very entry.)",
+  "highlights": [
+    "Changelog entries rendered from data (no more placeholder cards)",
+    "Type + tag filtering wired to the existing filter UI",
+    "RSS feed generated at build time"
+  ],
+  "links": {
+    "tickets": ["JS7-501", "JS7-502", "JS7-503"]
+  }
+}
+```
+
+</details>
+
+---
+
+## 📊 Sprint Summary
+
+| Ticket | Epic | Pts | Priority | Phase | Status |
+|:-------|:-----|:---:|:--------:|:-----:|:------:|
+| JS7-101 | Routing | 3 | 🔴 | 0 | `✅ Done` |
+| JS7-102 | Routing | 2 | 🟡 | 0 | `✅ Done` |
+| JS7-103 | Routing | 2 | 🟢 | 0 | `✅ Done` |
+| JS7-104 | Routing | 2 | 🔴 | 2 | `📋 To Do` |
+| JS7-105 | Routing | 1 | 🟢 | 2 | `📋 To Do` |
+| JS7-201 | Nav | 5 | 🔴 | 1 | `✅ Done` |
+| JS7-202 | Nav | 5 | 🟡 | 1 | `✅ Done` |
+| JS7-203 | Nav | 2 | 🟢 | 1 | `✅ Done` |
+| JS7-301 | Homepage | 5 | 🔴 | 1 | `✅ Done` |
+| JS7-302 | Homepage | 3 | 🟡 | 1 | `✅ Done` |
+| JS7-401 | IA | 3 | 🔴 | 1 | `✅ Done` |
+| JS7-402 | IA | 5 | 🟡 | 1 | `✅ Done` |
+| JS7-501 | Changelog | 5 | 🔴 | 2 | `📋 To Do` ← **next** |
+| JS7-502 | Changelog | 3 | 🟡 | 2 | `📋 To Do` |
+| JS7-503 | Changelog | 2 | 🟢 | 2 | `📋 To Do` |
+| JS7-601 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
+| JS7-602 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
+| JS7-603 | Backend | 5 | 🟢 | 3 | `📋 To Do` |
+| JS7-701 | Styling | 5 | 🔴 | 2 | `✅ Done` |
+| JS7-702 | Styling | 5 | 🟡 | 2 | `✅ Done` |
+| JS7-703 | Styling | 3 | 🟢 | 2 | `🟡 In Progress` |
+| JS7-704 | Styling | 5 | 🟡 | 2 | `✅ Done` |
+| JS7-705 | Styling | 2 | 🟢 | 2 | `📋 To Do` |
+
+**Total:** 23 tickets | **89 story points** | 4 phases
+**Completed:** 13 tickets · 50 pts (56%) · EPIC-07 styling shipped
+**Remaining:** 10 tickets · 39 pts — Changelog (10) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-104/105/705 (5)
+
+---
+
+<div align="center">
+
+*Built with* 🩶 *by Jessica Mendez × Claude*
+
+`jessysiete.com` — *v3 in progress*
+
+</div>
