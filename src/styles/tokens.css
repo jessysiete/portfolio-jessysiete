@@ -1,0 +1,233 @@
+/* ============================================================================
+ * jessysiete — "Workspace" Design System · Design Tokens
+ * Fulfils V3_ROADMAP.md › EPIC-07 › JS7-701.
+ *
+ * Architecture:
+ *   1. PRIMITIVES   — raw, theme-agnostic scale values (--c-*, --space-*, …)
+ *   2. SEMANTIC     — role tokens that reference primitives and flip per theme
+ *                     (--color-bg, --color-text, …)
+ *
+ * Theme mechanism: the site sets `theme="dark"` on <html> (see Toggle.jsx).
+ * This file also honours `data-theme` and `prefers-color-scheme` so it is
+ * portable. Light is the authored default; the site defaults the toggle to dark.
+ *
+ * Contrast: every text/surface pair documented here is verified WCAG 2.1.
+ * See the design-library reference page for the full contrast matrix.
+ * ========================================================================== */
+
+:root {
+  /* ─────────────────────────── 1 · PRIMITIVES ─────────────────────────── */
+
+  /* Brand / section hues (functional color — these match the dot-nav) */
+  --c-blue-700:       #17357a;  /* home / hero · info            */
+  --c-green-700:      #4e6851;  /* case studies · success · link */
+  --c-purple-900:     #4f1f50;  /* widgets                       */
+  --c-red-700:        #a1281a;  /* about · primary(light) · error*/
+  --c-magenta-700:    #951297;  /* changelog                     */
+  --c-orange-600:     #c97a2e;  /* project submenu · warning-alt */
+  --c-periwinkle-400: #799afa;  /* primary(dark)                 */
+  --c-amber-400:      #fbc359;  /* link(dark) · warning          */
+  /* Lighter accent tints for dark surfaces (AA on #141414) */
+  --c-green-400:      #8fb39a;
+  --c-magenta-400:    #d46bd6;
+  --c-blue-400:       #799afa;
+
+  /* Warm neutrals — light (cream family) */
+  --c-cream-100:      #f5efe6;  /* raised surface  */
+  --c-cream-200:      #ebdfcc;  /* app background  */
+  --c-cream-300:      #e0d4c1;  /* sunken surface  */
+  --c-cream-400:      #d4c8b6;  /* border          */
+
+  /* Cool neutrals — dark (ink family) */
+  --c-ink-900:        #141414;  /* app background  */
+  --c-ink-800:        #1c1c1c;  /* raised surface  */
+  --c-ink-700:        #202020;  /* sunken surface  */
+  --c-ink-600:        #2b2b2b;  /* border          */
+
+  /* Text neutrals */
+  --c-gray-900:       #383838;  /* light · primary text              */
+  --c-gray-700:       #5e5e5e;  /* light · secondary text (AA 4.9:1) */
+  --c-gray-500:       #767676;  /* light · muted (AA-large only)     */
+  --c-paper-100:      #eeede7;  /* dark · primary text               */
+  --c-paper-300:      #a8a8a8;  /* dark · secondary text (AAA)       */
+  --c-paper-500:      #6f6f6f;  /* dark · muted (AA-large only)      */
+
+  /* ── Typography ── */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+               'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', source-code-pro, Menlo, Monaco,
+               Consolas, 'Courier New', monospace;
+
+  --text-xs:    0.75rem;   /* 12 · caption, tag          */
+  --text-sm:    0.875rem;  /* 14 · dense body, labels    */
+  --text-base:  1rem;      /* 16 · body                  */
+  --text-lg:    1.125rem;  /* 18 · lead                  */
+  --text-xl:    1.25rem;   /* 20 · h5 / brand            */
+  --text-2xl:   1.5rem;    /* 24 · h4                    */
+  --text-3xl:   2rem;      /* 32 · h3 / hero (mobile)    */
+  --text-4xl:   2.5rem;    /* 40 · h2 / hero (desktop)   */
+  --text-display: 3rem;    /* 48 · h1 / 404              */
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  --leading-tight:   1.1;   /* display / headings  */
+  --leading-snug:    1.3;   /* card titles         */
+  --leading-normal:  1.5;   /* UI / intros         */
+  --leading-relaxed: 1.6;   /* long-form body      */
+
+  --tracking-tight:  -0.02em; /* large headings        */
+  --tracking-normal: 0;
+  --tracking-wide:   0.05em;  /* UPPERCASE eyebrows    */
+
+  /* ── Spacing (4px base) ── */
+  --space-3xs: 0.125rem; /*  2 */
+  --space-2xs: 0.25rem;  /*  4 */
+  --space-xs:  0.5rem;   /*  8 */
+  --space-sm:  0.75rem;  /* 12 */
+  --space-md:  1rem;     /* 16 */
+  --space-lg:  1.5rem;   /* 24 */
+  --space-xl:  2rem;     /* 32 */
+  --space-2xl: 3rem;     /* 48 */
+  --space-3xl: 4rem;     /* 64 */
+  --section-gap: 6rem;   /* 96 · preserves existing --section-gap */
+
+  /* ── Layout ── */
+  --sidebar-width: 260px;
+  --content-max:   72rem;  /* 1152 */
+  --tap-min:       44px;   /* min touch target */
+  --bp-sm:  480px;
+  --bp-md:  768px;
+  --bp-lg:  1024px;
+  --bp-xl:  1440px;
+
+  /* ── Radii ── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ── Motion ── */
+  --ease-standard:   cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --duration-micro:    100ms; /* toggle, checkbox        */
+  --duration-fast:     150ms; /* hover, focus            */
+  --duration-standard: 250ms; /* dropdown, toast, theme  */
+  --duration-complex:  400ms; /* drawer, modal, page     */
+
+  /* ─────────────────────── 2 · SEMANTIC (LIGHT) ───────────────────────── */
+
+  --color-bg:             var(--c-cream-200);
+  --color-surface:        var(--c-cream-100);
+  --color-surface-sunken: var(--c-cream-300);
+  --color-border:         var(--c-cream-400);
+  --color-border-strong:  color-mix(in srgb, var(--c-gray-900) 24%, transparent);
+
+  --color-text:           var(--c-gray-900);
+  --color-text-secondary: var(--c-gray-700);
+  --color-text-muted:     var(--c-gray-500);
+  --color-text-on-accent: var(--c-cream-200); /* text over a filled accent */
+
+  --color-primary:        var(--c-red-700);
+  --color-primary-hover:  #872115;
+  --color-link:           var(--c-green-700);
+  --color-link-hover:     #3d5240;
+  --color-focus-ring:     var(--c-blue-700);
+
+  /* Semantic status */
+  --color-success:    var(--c-green-700);  --color-success-fg: var(--c-cream-200);
+  --color-warning:    var(--c-orange-600); --color-warning-fg: #241503;
+  --color-error:      var(--c-red-700);    --color-error-fg:   var(--c-cream-200);
+  --color-info:       var(--c-blue-700);   --color-info-fg:    var(--c-cream-200);
+
+  /* Section accents (encode place/type) */
+  --color-section-home:        var(--c-blue-700);
+  --color-section-case-studies:var(--c-green-700);
+  --color-section-widgets:     var(--c-purple-900);
+  --color-section-about:       var(--c-red-700);
+  --color-section-changelog:   var(--c-magenta-700);
+  --color-section-projects:    var(--c-orange-600);
+
+  /* Subtle-surface / border tint ladder (the de-facto color-mix system).
+     Layer neutral ink over the current bg for hairline fills & borders. */
+  --layer-1: color-mix(in srgb, var(--color-text)  4%, transparent);
+  --layer-2: color-mix(in srgb, var(--color-text)  6%, transparent);
+  --layer-3: color-mix(in srgb, var(--color-text)  8%, transparent);
+  --layer-4: color-mix(in srgb, var(--color-text) 12%, transparent);
+  --hairline: color-mix(in srgb, var(--color-text) 15%, transparent);
+
+  /* ── Elevation (light) ── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --glow-accent: 0 0 8px color-mix(in srgb, var(--dot-color, var(--color-primary)) 60%, transparent);
+}
+
+/* ─────────────────────────── SEMANTIC (DARK) ───────────────────────────── */
+:root[theme="dark"],
+:root[data-theme="dark"] {
+  --color-bg:             var(--c-ink-900);
+  --color-surface:        var(--c-ink-800);
+  --color-surface-sunken: var(--c-ink-700);
+  --color-border:         var(--c-ink-600);
+  --color-border-strong:  color-mix(in srgb, var(--c-paper-100) 24%, transparent);
+
+  --color-text:           var(--c-paper-100);
+  --color-text-secondary: var(--c-paper-300);
+  --color-text-muted:     var(--c-paper-500);
+  /* Dark accents (periwinkle, amber, green) are light, so on-accent text is ink. */
+  --color-text-on-accent: var(--c-ink-900);
+
+  --color-primary:        var(--c-periwinkle-400);
+  --color-primary-hover:  #96b0fb;
+  --color-link:           var(--c-amber-400);
+  --color-link-hover:     #fcd184;
+  --color-focus-ring:     var(--c-periwinkle-400);
+
+  --color-success:    var(--c-green-400);   --color-success-fg: var(--c-ink-900);
+  --color-warning:    var(--c-amber-400);   --color-warning-fg: var(--c-ink-900);
+  --color-error:      #e36a5c;              --color-error-fg:   var(--c-ink-900);
+  --color-info:       var(--c-periwinkle-400); --color-info-fg:  var(--c-ink-900);
+
+  --color-section-home:         var(--c-periwinkle-400);
+  --color-section-case-studies: var(--c-green-400);
+  --color-section-widgets:      #a85fa9;
+  --color-section-about:        #e36a5c;
+  --color-section-changelog:    var(--c-magenta-400);
+  --color-section-projects:     #e0974e;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.60);
+}
+
+/* System-preference fallback (only when no explicit theme attribute is set) */
+@media (prefers-color-scheme: dark) {
+  :root:not([theme="light"]):not([data-theme="light"]):not([theme="dark"]):not([data-theme="dark"]) {
+    --color-bg:             var(--c-ink-900);
+    --color-surface:        var(--c-ink-800);
+    --color-surface-sunken: var(--c-ink-700);
+    --color-border:         var(--c-ink-600);
+    --color-text:           var(--c-paper-100);
+    --color-text-secondary: var(--c-paper-300);
+    --color-text-muted:     var(--c-paper-500);
+    --color-primary:        var(--c-periwinkle-400);
+    --color-link:           var(--c-amber-400);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.50);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.60);
+  }
+}
+
+/* Honour reduced-motion globally for token-driven transitions */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0ms; --duration-fast: 0ms;
+    --duration-standard: 0ms; --duration-complex: 0ms;
+  }
+}

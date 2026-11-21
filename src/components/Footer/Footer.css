@@ -1,15 +1,22 @@
 .Footer {
-  display: flex; 
+  display: none;
   flex-direction: row;
   align-items: center;
-  margin: 0px;
+  margin: 0;
   height: 42px;
   width: 100%;
-  padding: 0px 0px;
+  padding: 0;
   position: fixed;
   bottom: -1px;
   z-index: 1000;
-  background-color: var(--background-color);
+  background-color: var(--color-bg);
+}
+
+/* Footer visible only on desktop — dot rail replaces it on mobile */
+@media (min-width: 768px) {
+  .Footer {
+    display: flex;
+  }
 }
 
 .footer-content {
@@ -35,10 +42,10 @@ align-items: center;
   color: white;
   border: none;
   justify-content: space-between;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   align-content: right;
-  font-weight: bold;
+  font-weight: var(--weight-bold);
 
 }
 

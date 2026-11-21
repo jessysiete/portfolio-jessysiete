@@ -8,7 +8,7 @@ font-size: 1rem;
 }
 
 .page-marker-pantone {
-  background-color: #4e6851;
+  background-color: var(--color-section-case-studies);
   display: absolute;
   position: fixed;
   height: 40px;
@@ -20,7 +20,7 @@ font-size: 1rem;
 }
 
 .page-title-pantone h1 {
-  color: var(--nav-active-text);
+  color: var(--color-text-on-accent);
   font-size: 1.2rem;
   text-align: left;
   position: fixed;
@@ -43,7 +43,7 @@ font-size: 1rem;
 
 .pantone-project-subtitle {
   font-size: 1.2rem;
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
 }
 
 
@@ -60,9 +60,9 @@ font-size: 1rem;
   margin: 0;
   align-self: center;
   margin-bottom: 40px;
-  border: 2px solid var(--link-color);
-  border-radius: 10px;
-  background-color: var(--background-color);
+  border: 2px solid var(--color-link);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
   justify-items: center;
   overflow: hidden;
 }
@@ -92,7 +92,7 @@ font-size: 1rem;
   height: 55px;
   object-fit: contain;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   transition: transform 0.2s ease-in-out, opacity 0.2s;
 
 }
@@ -101,7 +101,7 @@ font-size: 1rem;
 }
 
 .pantone-thumbnail.selected {
-  border: 3px solid var(--link-color);
+  border: 3px solid var(--color-link);
   opacity: 1;
 
 }
@@ -157,7 +157,7 @@ font-size: 1rem;
 .twiz-website {
   padding: 0;
   margin: 0;
-  color: var(--link-color);
+  color: var(--color-link);
   font-weight: bold;
   text-decoration:underline;
 }
@@ -180,8 +180,6 @@ font-size: 1rem;
   margin-top: 1rem;
 }
 
-.
-
 .pantone-concept-image-section {
   position: relative;
   display: flex;
@@ -201,9 +199,9 @@ font-size: 1rem;
   max-height: 432px;
   max-width: 432px;
   margin-top: 32px;
-  border: 2px solid var(--link-color);
-  border-radius: 10px;
-  background-color: var(--background-color);
+  border: 2px solid var(--color-link);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
 }
 
 
@@ -213,7 +211,7 @@ font-size: 1rem;
   align-items: left;
   gap: 1rem;
   font-size: 1.2rem;
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
   margin-top: 1rem;
 }
 
@@ -243,9 +241,9 @@ font-size: 1rem;
   max-height: 432px;
   max-width: 432px;
   margin-top: 32px;
-  border: 2px solid var(--link-color);
-  border-radius: 10px;
-  background-color: var(--background-color);
+  border: 2px solid var(--color-link);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
 }
 .pantone-collab-image-section {
   position: relative;
@@ -266,9 +264,9 @@ font-size: 1rem;
   max-height: 432px;
   max-width: 432px;
   margin-top: 32px;
-  border: 2px solid var(--link-color);
-  border-radius: 10px;
-  background-color: var(--background-color);
+  border: 2px solid var(--color-link);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
 }
 
 .pantone-collaboration-section {
@@ -277,13 +275,13 @@ font-size: 1rem;
   align-items: left;
   gap: 1rem;
   font-size: 1.2rem;
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
   margin-top: 1rem;
 }
 
 .pantone-notes-section {
   font-size: 1.25rem;
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
 }
 .pantone-final-image-section {
   position: relative;
@@ -304,9 +302,9 @@ font-size: 1rem;
   max-height: 432px;
   max-width: 432px;
   margin-top: 32px;
-  border: 2px solid var(--link-color);
-  border-radius: 10px;
-  background-color: var(--background-color);
+  border: 2px solid var(--color-link);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg);
 }
 
 .pantone-summary-item {

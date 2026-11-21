@@ -1,43 +1,49 @@
+/* Design tokens — the "Workspace" system (EPIC-07 / JS7-701). */
+@import "../../styles/tokens.css";
+
 * {
   box-sizing: border-box;
 }
 
+/*
+ * Legacy theme variables, now bridged onto the design tokens.
+ * The four semantic roles below reference tokens that flip by theme on
+ * their own, so they no longer need a [theme="dark"] override here.
+ * Remaining vars have no token equivalent (inverse/section-specific) and
+ * keep their literal light/dark values.
+ */
 :root {
-  --background-color: #ebdfcc;
+  --section-gap: var(--space-section-gap);
+  --background-color: var(--color-bg);
   --background-color-opposite: #141414;
-  --text-color: #383838;
-  --primary-color: #a1281a;
+  --text-color: var(--color-text);
+  --primary-color: var(--color-primary);
   --nav-active-text: #ebdfcc;
   --contact-button-color: #2d3e90;
   --logo-fill: #03227f;
   --gh-api-info-color: #d2e0ff;
   --gh-button-color:#cdc3b5;
   --gh-logo-fill: #1a211b;
-  --link-color: #4e6851;
+  --link-color: var(--color-link);
   --link-color-opposite: #fbc359;
   --pintern-logo-fill: #303030;
   --background-image: radial-gradient(circle, #000000 1px, rgba(0, 0, 0, 0) 1px);
   --project-page-title-bar: rgb(212, 210, 202);
 }
 
-/* dark mode */
+/* dark mode — only the vars without a self-flipping token equivalent */
 [theme="dark"] {
-  --background-color: #141414;
   --background-color-opposite: #ebdfcc;
-  --text-color: #EEEDE7;
   --nav-active-text: #ebdfcc;
-  --primary-color: #799AFA;
   --gh-api-info-color: #3d4d6e;
   --gh-button-color:#202020;
   --gh-logo-fill: #b7edbf;
   --logo-fill: #c0c0c0;
-  --link-color: #fbc359;
   --pintern-logo-fill: #799AFA;
   --contact-button-color: #2d3e90;
   --link-color-opposite: #4e6851;
   --background-image: radial-gradient(circle, #4a4a4a 1px, rgba(163, 163, 163, 0) 1px);
   --project-page-title-bar: rgb(67, 67, 67);
-
 }
 
 
@@ -50,54 +56,45 @@ body {
   background-color: var(--background-color);
   color: var(--text-color);
   /* align-items: center; */
-  transition: var(--background-color) 0.3s ease-in-out, color 0.3s ease-in-out;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 }
 
 
+/* ── Mobile-first: single column ── */
 .App-shell {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  height: 100vh;
-
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .App-sidebar {
-  /* background: linear-gradient(180deg, #020617 0, #020617 50%, #020617 100%); */
-  border-right: 1px solid var(--border-subtle);
-  padding: 40px 22px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  top: 0;
-  /* height: 100%; */
+  /* Layout handled by Nav's own CSS */
 }
 
 .App-main {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  /* margin-left: 260px; */
-  
-  } 
-  
-  
-  @media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-      animation: App-logo-spin infinite 20s linear;
-    }
+  /* Mobile: top bar (56px + 4px marker) + bottom dot rail (44px) */
+  padding-top: 60px;
+  padding-bottom: 44px;
+  padding-left: 4px;
+  padding-right: 4px;
 }
 
-/* .App-logo {
-  height: 60vmin;
-  pointer-events: none;
-  margin-top: -4vh;
-} */
+/* ── Desktop: sidebar grid ── */
+@media (min-width: 768px) {
+  .App-shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    height: 100vh;
+  }
 
-/* @keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  .App-main {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
   }
-  to {
-    transform: rotate(360deg);
-  }
-} */
+}
+

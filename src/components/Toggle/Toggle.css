@@ -1,11 +1,13 @@
+/* Theme Toggle — migrated onto the Workspace design tokens (JS7-702).
+   The sun/moon knob colors are illustrative, not palette tokens. */
+
 .toggle-container {
-  position: fixed;
+  position: relative;
   display: inline-block;
   width: 22px;
   height: 22px;
-  left: 216px;
-  top: 12px;
   padding: 2px;
+  margin-left: auto;
 }
 
 .toggle-container input {
@@ -22,8 +24,13 @@
   right: 0;
   bottom: 0;
   border: 2px solid transparent;
-  transition: 0.4s;
-  border-radius: 34px;
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+  border-radius: var(--radius-full);
+}
+
+/* Keyboard focus ring (replaces the old, commented-out focus style) */
+.toggle-container input:focus-visible + .toggle-switch {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus-ring) 45%, transparent);
 }
 
 /* toggle knob is a full circle */
@@ -35,16 +42,17 @@
   left: 0px;
   bottom: 8px;
   top: 0px;
-  border-radius: 50%;
-  background-color: #eabf00;
-  transition: 0.4s;
+  border-radius: var(--radius-full);
+  background-color: #eabf00; /* sun */
+  transition: transform var(--duration-complex) var(--ease-standard),
+              background-color var(--duration-complex) var(--ease-standard);
 }
 
 /* When toggle is in dark mode (input checked) */
 /* Move the knob and change its color */
 input:checked + .toggle-switch:before {
   transform: translateX(0px);
-  background-color: #394258; /* Moon color */
+  background-color: #394258; /* moon */
 }
 
 /* small circle overlay to cut the moon circle into crescent */
@@ -53,30 +61,20 @@ input:checked + .toggle-switch:after {
   position: absolute;
   height: 18px;
   width: 20px;
-
   left: calc(6px + 22px - 36px);
   bottom: 2px;
-  border-radius: 50%;
-  background-color: var(--background-color);
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg);
 }
-
-/* Focus styling */
-/* input:focus + .toggle-switch {
-  box-shadow: 0 0 2px rgb(255, 255, 255);
-} */
 
 /* The round modifier */
 .toggle-switch.round {
-  border-radius: 38px;
+  border-radius: var(--radius-full);
 }
 .toggle-switch.round:before {
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
-/* 
-@media (min-width: 821px) {
-  .toggle-container {
-    right: 8px;
-    top: 6px;
-    padding: 2px;
-  }
-} */
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle-switch, .toggle-switch:before { transition: none; }
+}

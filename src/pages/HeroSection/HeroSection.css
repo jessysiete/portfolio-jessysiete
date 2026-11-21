@@ -1,171 +1,175 @@
-/* === Mobile First (Default) === */
-.home-page {
-  /* max-width: 100%; */
-  padding: 1rem;
-gap: 1rem;
-padding-top: 40px;
-font-size: 1rem;
+/* ════════════════════════════════════════
+   Hero Section — migrated onto the Workspace design tokens (JS7-702).
+   ════════════════════════════════════════ */
+
+.hero-page {
+  padding: 0 var(--space-md);
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-
-.intro-home-heading {
-  font-size: 1.4rem;
-  /* font-weight: bold; */
-  /* margin-bottom: 1rem; */
-  text-align: left;
-  align-self: start;
-
-}
-
-.intro-home {
-  position: relative;
-  margin-left: auto;
-  margin-right: auto;
+/* ── Intro block ── */
+.hero-intro {
   display: flex;
   flex-direction: column;
-  font-size: 1.1rem;
-  line-height: 1.5;
-  align-items: center;
-  gap: 1rem;
-  height: fit-content;
-  padding-bottom: 40px;
-  padding-top: 40px;
-  max-width: 600px;
+  gap: var(--space-sm);
+  padding-top: 0;
 }
 
-.tech-stack {
-  align-items: center;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  justify-content: center;
-  width: 100%;
-  max-width: 520px;
-  text-align: left;
-  padding-bottom: 40px;
-  height: fit-content;
+.hero-name {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+  color: var(--color-text);
+  cursor: default;
 }
 
-.skills-list {
-  width: 100%;
+.hero-role {
+  font-size: var(--text-base);
+  font-family: var(--font-mono);
+  color: var(--color-link);
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.hero-bio {
+  font-size: 1.05rem;
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+  margin: var(--space-xs) 0 0;
+  max-width: 560px;
+}
+
+/* ── CTA buttons ── */
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.hero-cta--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-accent);
+}
+
+.hero-cta--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.hero-cta--secondary {
+  border: 1px solid var(--color-link);
+  color: var(--color-link);
+  background: transparent;
+}
+
+.hero-cta--secondary:hover {
+  background-color: color-mix(in srgb, var(--color-link) 10%, transparent);
+}
+
+/* ── Collapsible skills section ── */
+.hero-skills {
+  margin-top: var(--space-2xl);
+  border-top: 1px solid var(--layer-4);
+  padding-top: var(--space-md);
+}
+
+.hero-skills-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  padding: var(--space-2xs) 0;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.hero-skills-toggle:hover {
+  color: var(--color-text);
+}
+
+.hero-skills-arrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.hero-skills-arrow.is-open {
+  transform: rotate(90deg);
+}
+
+/* ── Skills grid ── */
+.hero-skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* Creates two equal columns */
-  gap: 10px; /* Adjust spacing between items */
-  padding-left: 0;
-  padding-right: 0;
-  margin-left: 0;
-  list-style-type: none; /* Removes default bullet points */
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg) var(--space-xl);
+  margin-top: var(--space-md);
 }
 
-.skill-item-heading {
-  font-size: 1.2rem;
-  font-weight: bold;
-  margin-bottom: 1rem;
-  grid-column: span 3; /* Makes the heading span both columns */
+.hero-skill-group-label {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-link);
+  margin: 0 0 var(--space-xs);
+  font-weight: var(--weight-semibold);
 }
 
-.skill-item {
-  text-align: left;
-  justify-self: start;
+.hero-skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
 }
 
-
-.shapes {
-  width: 280px;
-  height: 210px;
-  position: relative;
-  left: 8px;
-  padding-bottom: 20px;
-  top: 14px;
-  
-  margin-top: 0px;
-  z-index: 0;
-
+.hero-skill-item {
+  font-size: 0.8rem;
+  color: var(--color-text);
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-sm);
+  background-color: var(--layer-2);
 }
 
-.trapezoid {
-  position: absolute;
-  border-bottom: 90px solid #a1281a;
-  border-left: 75px solid transparent;
-  border-right: 75px solid transparent;
-  height: 0px;
-  width: 285px;
-  bottom: 60px;
-}
-
-.triangle {
-  position: absolute;
-  width: 0;
-  height: 0;
-  bottom: 95px;
-  left: 200px;
-  border-left: 55px solid transparent;
-  border-right: 0px solid transparent;
-  border-bottom: 75px solid var(--link-color);
-}
-
-.circle {
-  position: absolute;
-  height: 70px;
-  width: 70px;
-  left: 136px;
-  bottom: 128px;
-  background-color: #2d3e90;
-  border: 4px solid var(--background-color);
-  border-radius: 50%;
-}
-
-.square {
-  position: absolute;
-  height: 50px;
-  width: 30px;
-  bottom: 78px;
-  left: 82px;
-  background-color: var(--background-color-opposite);
-  border: 4px solid var(--link-color-opposite);
-}
-
-
-
-
-/* === Small Screens (sm: 640px) === */
-@media (min-width: 640px) {
-
-}
-
-/* === Medium Screens (md: 768px) === */
+/* ── Responsive ── */
 @media (min-width: 768px) {
+  .hero-page {
+    padding: 0 var(--space-xl);
+  }
 
-  
+  .hero-name {
+    font-size: var(--text-4xl);
+  }
+
+  .hero-skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-
-/* === Nav resize (md: 820px) === */
-
-@media (min-width: 821px) {
-
-}
-
-
-
-
-/* === Large Screens (lg: 1024px) === */
 @media (min-width: 1024px) {
-
-
-.shapes {
-  width: 280px;
-  height: 210px;
-  position: relative;
-  left: 468px;
-  padding-bottom: 20px;
-  margin-top: 0px;
-  z-index: 0;
-
-}
+  .hero-skills-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
-/* === Extra Large Screens (xl: 1280px) === */
-/* @media (min-width: 1280px) {
-
-} */
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta, .hero-skills-toggle, .hero-skills-arrow { transition: none; }
+}
