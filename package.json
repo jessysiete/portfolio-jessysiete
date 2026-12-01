@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "start": "serve -s dist",
+    "predev": "node scripts/generate-rss.js",
     "dev": "vite --port 3000 --open",
+    "gen:rss": "node scripts/generate-rss.js",
+    "prebuild": "node scripts/generate-rss.js",
     "build": "vite build",
     "serve": "vite preview --open",
     "test": "vitest"

@@ -6,3 +6,6 @@ dist-ssr
 *.local
 .env
 .env.local
+
+# Generated at build time from src/data/changelog.json (JS7-503)
+public/changelog.xml

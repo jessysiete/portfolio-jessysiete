@@ -815,7 +815,7 @@ The `ChangelogFilters` component is fully built with type buttons, tag dialog, o
 | **Priority** | `🟢 Low` |
 | **Story Points** | `2` |
 | **Sprint** | Phase 2 |
-| **Status** | `📋 To Do` |
+| **Status** | `✅ Done` (2026-12-01) |
 | **Blocked By** | JS7-501 |
 
 **Description**
@@ -824,10 +824,12 @@ The filters already have a "Copy RSS feed URL" button. Make it real — generate
 
 **Acceptance Criteria**
 
-- [ ] Build-time script generates `public/changelog.xml` from `changelog.json`
-- [ ] Valid RSS 2.0 or Atom feed
-- [ ] RSS URL button copies the actual feed URL
-- [ ] `<link rel="alternate" type="application/rss+xml">` in `index.html`
+- [x] Build-time script generates `public/changelog.xml` from `changelog.json` — `scripts/generate-rss.js`, wired via npm `prebuild`/`predev` (also `npm run gen:rss`)
+- [x] Valid RSS 2.0 feed — self `atom:link`, RFC-822 `pubDate`, `type` as `<category>`, body+highlights in CDATA; verified well-formed
+- [x] RSS URL button copies the actual feed URL (`https://jessysiete.com/changelog.xml`, set in JS7-502)
+- [x] `<link rel="alternate" type="application/rss+xml">` in `index.html`
+
+> **✅ Delivered (2026-12-01) — EPIC-05 complete.** `public/changelog.xml` is generated at build (git-ignored) and served at `/changelog.xml` (confirmed in `dist/`). 9 items, sorted newest-first. Build clean, 8/8 tests.
 
 </details>
 
@@ -1433,7 +1435,7 @@ Every ticket is **done** when:
 | JS7-402 | IA | 5 | 🟡 | 1 | `✅ Done` |
 | JS7-501 | Changelog | 5 | 🔴 | 2 | `✅ Done` |
 | JS7-502 | Changelog | 3 | 🟡 | 2 | `✅ Done` |
-| JS7-503 | Changelog | 2 | 🟢 | 2 | `📋 To Do` ← **next** |
+| JS7-503 | Changelog | 2 | 🟢 | 2 | `✅ Done` |
 | JS7-601 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
 | JS7-602 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
 | JS7-603 | Backend | 5 | 🟢 | 3 | `📋 To Do` |
@@ -1446,8 +1448,8 @@ Every ticket is **done** when:
 | JS7-107 | Security | 2 | 🟢 | 3 | `📋 To Do` |
 
 **Total:** 26 tickets | **96 story points** | 5 epics-in-flight (EPIC-01→08) · 4 phases
-**Completed:** 17 tickets · 61 pts (64%) · EPIC-07 styling · JS7-104/105 · JS7-401 IA · JS7-501/502 changelog
-**Remaining:** 9 tickets · 35 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog JS7-503 RSS (2) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
+**Completed:** 18 tickets · 63 pts (66%) · EPIC-07 styling · JS7-104/105 · JS7-401 IA · **EPIC-05 changelog complete (501/502/503)**
+**Remaining:** 8 tickets · 33 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
 
 > [!IMPORTANT]
 > The 2026-12-01 audit added 3 tickets (JS7-106, JS7-107, JS7-204) and 4 findings (#13–16). **JS7-106 is a release blocker** — treat the exposed PAT as compromised and rotate it before anything else.
