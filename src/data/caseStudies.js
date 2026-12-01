@@ -62,47 +62,53 @@ export const CASE_STUDY_DETAILS = {
   "global-marketing": {
     slug: "global-marketing",
     title: "Bridging the Global Marketing Gap",
-    subtitle: "Product Management · Requirements & Delivery",
-    lede: "Stood up a new international marketplace (Amazon Ireland) and gave the team real-time visibility into Buy Box win rate — turning scattered, region-specific requirements into one shipped launch.",
-    tags: ["Product Management", "Requirements", "Marketplace Launch", "Dashboards"],
+    subtitle: "Product Management · Requirements & Marketplace Launch",
+    draft: true,
+    lede: "Scoped and sequenced the launch of 13 new TikTok Shop marketplaces on Piping Rock's marketplace-management platform — one place for marketing managers to run product listings, ad spend, SEO, and inventory across branded US and EU stores. [[Add the single headline outcome here once numbers are confirmed — e.g. time-to-first-launch, revenue, or adoption.]]",
+    tags: ["Product Management", "Requirements", "Marketplace Launch", "TikTok Shop", "US + EU"],
     metrics: [
-      { value: "Amazon IE", label: "new marketplace launched" },
-      { value: "Buy Box %", label: "real-time visibility dashboard shipped" },
-      { value: "Cross-functional", label: "marketing · catalog · operations aligned" },
+      { value: "13", label: "new TikTok marketplaces scoped (US + EU brands)" },
+      { value: "4", label: "existing marketplaces audited — Amazon, Walmart, eBay, Target" },
+      { value: "3", label: "stakeholder deep-work sessions" },
+      { value: "—", label: "[ add a headline metric: revenue · time-to-launch · SKUs live ]", placeholder: true },
     ],
     sections: [
       {
         heading: "The problem",
         body: [
-          "Expanding into a new region meant requirements were fragmented across marketing, catalog, and operations — each with its own view of the work and no shared definition of “done” for the launch.",
+          "Piping Rock already sold across several marketplaces, but TikTok Shop was a brand-new channel with no support in the company's marketplace-management platform. Marketing managers had nowhere to run TikTok product listings, ad spend, SEO, or inventory for the branded US and EU stores — and the first launch needed a defensible MVP, not a guess.",
+          "[[Add the business context: why TikTok, why now, and what the gap was costing — missed revenue, manual workarounds, etc.]]",
         ],
       },
       {
         heading: "The approach",
         body: [
-          "I gathered and reconciled requirements across those functions, sequenced them into a phased rollout, and coordinated the cross-team delivery so dependencies surfaced early instead of at launch.",
+          "I owned requirements for the first marketplace launch. To ground the MVP in what already worked, I audited and logged the features available across the standing marketplaces — Amazon, Walmart, eBay, and Target — then partnered with the Software Engineering lead to research TikTok's dual-API model and its endpoints, mapping what was technically possible against what already existed.",
+          "From there I handed stakeholders a concrete starting list of candidate features to react to, rather than a blank page. [[Note any constraints that shaped scope — timeline, eng capacity, API limits.]]",
         ],
       },
       {
         heading: "The artifact",
         body: [
-          "A consolidated requirements and launch plan, plus a Buy Box % dashboard that made marketplace competitiveness legible at a glance. Shown here as an original mockup.",
+          "Across three deep-work sessions with stakeholders, I produced a Requirements document that categorized every feature and report by user impact, priority, and dependencies — and split the first rollout into phased MVP deployments.",
+          "The MVP scope included competitor pricing intelligence, a copywriting assistant, multi-image upload with automatic metadata generation, and an integration with our internal warehouse-management platform. [[List the full MVP feature set, and add an original mockup of the requirements matrix / phased-rollout board — no internal screenshots.]]",
         ],
       },
       {
         heading: "The outcome",
         body: [
-          "The Amazon Ireland marketplace went live, and the Buy Box dashboard gave the team ongoing visibility into where listings were winning or losing the sale.",
+          "I turned an open-ended “launch TikTok” ask into a sequenced, phased plan. The rollout order for the 13 marketplaces mirrored revenue — largest brand/store first, down to the smallest — and deliberately built in room for bug fixes and maintenance between launches before committing to the next one.",
+          "[[Add concrete outcomes once confirmed: marketplaces live to date, launch cadence, adoption by marketing managers, revenue, defects caught by the buffer approach.]]",
         ],
       },
       {
         heading: "What I'd do next",
         body: [
-          "Templatize the launch into a repeatable playbook so the next marketplace starts from a known checklist rather than from scratch.",
+          "[[Reflect here: what shipped vs. what was planned, what you'd change about the phasing, and the biggest lesson from running a revenue-ordered rollout.]]",
         ],
       },
     ],
-    note: SANITIZED_NOTE,
+    note: "Draft — from my work at Piping Rock. Before publishing: confirm what's OK to name publicly (employer and internal platform / system names), replace the highlighted placeholders with final, defensible numbers, and use original mockups rather than internal visuals.",
   },
 
   "source-of-truth": {

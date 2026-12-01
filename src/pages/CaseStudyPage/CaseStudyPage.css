@@ -149,6 +149,47 @@
   gap: var(--space-md);
 }
 
+/* ── Draft / placeholder affordances (author-facing, WIP) ── */
+.case-study-draft {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-warning-fg, var(--color-text));
+  background: var(--color-warning, var(--color-surface-sunken));
+  border: 1px dashed var(--color-warning-fg, var(--color-border));
+  border-radius: var(--radius-md);
+}
+
+/* Inline [[placeholder]] markers in the copy */
+.case-study-placeholder {
+  background: var(--color-warning, #fff3cd);
+  color: var(--color-warning-fg, var(--color-text));
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0 var(--space-3xs, 3px);
+  border-radius: var(--radius-sm);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* A metric tile still waiting on a number */
+.case-study-metric--placeholder {
+  border-style: dashed;
+  border-left-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.case-study-metric--placeholder .case-study-metric-value {
+  color: var(--color-text-muted);
+}
+
+.case-study-metric--placeholder .case-study-metric-label {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .case-study-page {
