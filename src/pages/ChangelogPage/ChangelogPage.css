@@ -105,3 +105,20 @@ overflow-y: 0px;
     padding-bottom: 0px;
   }
 }
+
+/* JS7-501: the changelog now renders a single column of entry cards.
+   Higher specificity (.changelog-page .changelog-grid) overrides the legacy
+   widget-grid sizing above at every breakpoint. */
+.changelog-page .changelog-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-md);
+  width: 90%;
+  max-width: 720px;
+  min-width: 0;
+  height: auto;
+  top: auto;
+  padding-top: var(--space-lg);
+  margin: var(--space-lg) auto 0;
+}

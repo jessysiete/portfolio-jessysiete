@@ -1,5 +1,10 @@
 import "./ChangelogPage.css";
 import ChangelogFilters from "../../components/ChangelogFilters/ChangelogFilters";
+import ChangelogEntry from "../../components/ChangelogEntry/ChangelogEntry";
+import changelog from "../../data/changelog.json";
+
+// Entries rendered newest-first (JS7-501).
+const ENTRIES = [...changelog].sort((a, b) => new Date(b.date) - new Date(a.date));
 
 export default function ChangelogPage() {
   return (
@@ -38,16 +43,16 @@ export default function ChangelogPage() {
         />
 
         <p className="changelog-about">
-          Another thing I built for fun and learning.
+          A running log of what's shipped across versions of this site — from v1
+          to the v3 overhaul in progress.
           <br />
-          👩🏼‍🍳
+          🛠️
         </p>
 
-        {/* JS7-501: Changelog entries will be rendered here from data */}
         <section className="changelog-grid">
-          <p style={{ opacity: 0.5, fontFamily: "monospace", fontSize: "0.85rem" }}>
-            Changelog entries coming soon — see V3_ROADMAP.md JS7-501
-          </p>
+          {ENTRIES.map((entry) => (
+            <ChangelogEntry key={entry.id} entry={entry} />
+          ))}
         </section>
       </div>
     </section>

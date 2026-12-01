@@ -158,7 +158,7 @@ PORTFOLIO_CONTEXT.MD                   # ✨ Positioning/brief handoff from plan
 | 16 | Detail pages `import` images from `public/` (`../../../../public/...`) — Vite anti-pattern; `public/` assets should be referenced by URL | `Low` | JS7-105 |
 
 > [!NOTE]
-> Findings 1–9 resolved (Phases 0–1). Of the 2026-12-01 batch: **#11 (JS7-104) and #12 (JS7-105) are now fixed**, and **#13 (JS7-106) is code-complete** (pending token rotation + redeploy). Still open: **#10** (JS7-501 changelog), **#14–16** (folded into JS7-105 ✅ / JS7-204).
+> Findings 1–9 resolved (Phases 0–1). **#10 (JS7-501 changelog), #11 (JS7-104), #12 (JS7-105) now fixed**; **#13 (JS7-106) code-complete** (pending token rotation + redeploy); **#14 & #16 fixed** under JS7-105. Still open: **#15** (About section/observer — JS7-204), plus the JS7-502 filter wiring.
 
 ---
 
@@ -699,9 +699,9 @@ There are currently **9 separate card components** (3 CaseStudy + 3 Project + 3 
 | **Type** | `🐛 Bug / ✨ Feature` |
 | **Priority** | `🔴 High` |
 | **Story Points** | `5` |
-| **Component** | `src/pages/ChangelogPage/`, `src/data/changelog.json` |
+| **Component** | `src/pages/ChangelogPage/`, `src/components/ChangelogEntry/`, `src/data/changelog.json` |
 | **Sprint** | Phase 2 |
-| **Status** | `📋 To Do` |
+| **Status** | `✅ Done` (2026-12-01) |
 
 **Description**
 
@@ -732,12 +732,14 @@ The ChangelogPage currently renders **widget cards** (Project1, Project2, Projec
 
 **Acceptance Criteria**
 
-- [ ] Fix `changelog.json` — valid JSON, remove template comments
-- [ ] Populate with real entries (v1.0, v2.0, v2.2, v3.0-alpha)
-- [ ] Create `<ChangelogEntry>` component to render a single entry
-- [ ] ChangelogPage maps over data and renders entries (not widget cards)
-- [ ] Entries display: version badge, date, type tag, title, body, highlights
-- [ ] Entries sorted by date descending
+- [x] Fix `changelog.json` — valid JSON, template comments removed, one consistent schema
+- [x] Populate with real entries — **7** entries, v1.0.0 → v3.0.0-beta.2
+- [x] Create `<ChangelogEntry>` component to render a single entry
+- [x] ChangelogPage maps over data and renders entries (no more placeholder)
+- [x] Entries display: version badge, date, type tag, title, body, highlights (+ tags, optional link)
+- [x] Entries sorted by date descending
+
+> **✅ Delivered (2026-12-01).** `changelog.json` rewritten as valid JSON on one `{id, version, date, type, tags, title, body, highlights, links}` contract; new tokenized `<ChangelogEntry>` (mono version badge, colored type pill, date, highlights, tag pills); `ChangelogPage` imports + sorts + maps. New test asserts entries render and the placeholder is gone (7/7). **Note:** filter wiring is **JS7-502** (the filter UI is still a no-op), and the ChangelogFilters tags/RSS/X links are still GitHub defaults. ⚠️ The **v3.0.0-alpha.1/.2 dates (2026-04-15 / 2026-05-20) and the v1.0.0 date are estimates** — confirm before publishing.
 
 </details>
 
@@ -1416,8 +1418,8 @@ Every ticket is **done** when:
 | JS7-302 | Homepage | 3 | 🟡 | 1 | `✅ Done` |
 | JS7-401 | IA | 3 | 🔴 | 1 | `✅ Done` |
 | JS7-402 | IA | 5 | 🟡 | 1 | `✅ Done` |
-| JS7-501 | Changelog | 5 | 🔴 | 2 | `📋 To Do` ← **next** |
-| JS7-502 | Changelog | 3 | 🟡 | 2 | `📋 To Do` |
+| JS7-501 | Changelog | 5 | 🔴 | 2 | `✅ Done` |
+| JS7-502 | Changelog | 3 | 🟡 | 2 | `📋 To Do` ← **next** |
 | JS7-503 | Changelog | 2 | 🟢 | 2 | `📋 To Do` |
 | JS7-601 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
 | JS7-602 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
@@ -1431,8 +1433,8 @@ Every ticket is **done** when:
 | JS7-107 | Security | 2 | 🟢 | 3 | `📋 To Do` |
 
 **Total:** 26 tickets | **96 story points** | 5 epics-in-flight (EPIC-01→08) · 4 phases
-**Completed:** 15 tickets · 53 pts (55%) · EPIC-07 styling · JS7-105 cleanup · JS7-104 case-study pages
-**Remaining:** 11 tickets · 43 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog (10) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
+**Completed:** 16 tickets · 58 pts (60%) · EPIC-07 styling · JS7-104/105 · JS7-401 IA · JS7-501 changelog
+**Remaining:** 10 tickets · 38 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog JS7-502/503 (5) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
 
 > [!IMPORTANT]
 > The 2026-12-01 audit added 3 tickets (JS7-106, JS7-107, JS7-204) and 4 findings (#13–16). **JS7-106 is a release blocker** — treat the exposed PAT as compromised and rotate it before anything else.

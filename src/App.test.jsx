@@ -32,6 +32,15 @@ describe("App routing", () => {
     }
   );
 
+  // JS7-501: the changelog renders real entries from data, not the placeholder.
+  test("changelog page renders entries from data", () => {
+    renderWithRouter(<App />, { route: "/changelog" });
+    expect(
+      screen.getByRole("heading", { name: "The Workspace Design System" })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
+  });
+
   // Guard against drift between the card data and the detail content.
   test("every case-study href maps to defined detail content", () => {
     for (const cs of CASE_STUDIES) {

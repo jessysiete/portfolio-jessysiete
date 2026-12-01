@@ -1,39 +1,110 @@
 [
-{
-  "id": "identifier",
-  "date": "2026-01-22",
-  "type": "improvements",
-  "tags": ["actions", "copilot"],
-  "title": "Changelog entry title",
-  "body": "Description of the changelog entry, including details about the improvements made and any relevant context or information.",
-  "link": "https://example.com/link-to-more-info"
-  // additional fields can be added as needed, such as "author", "related-issues", etc.
-  // the "id" field can be used to uniquely identify each changelog entry, and the "type" field can be used to categorize entries (e.g., "bug fix", "new feature", "improvement", etc.)
-},
   {
-    "version": "2.2.0",
-    "date": "2026-01-22",
-    "title": "Portfolio v2",
+    "id": "v3.0.0-beta.2",
+    "version": "3.0.0-beta.2",
+    "date": "2026-12-01",
+    "type": "new-release",
+    "tags": ["content", "navigation", "frontend", "security"],
+    "title": "Case Studies, Builds & a Working Changelog",
+    "body": "Restructured the portfolio around a clear split — professional Case Studies vs personal Builds — shipped real case-study detail pages, and gave this changelog real data. Plus a round of security and dependency cleanup.",
     "highlights": [
-      "Project pages refined",
-      "Design system pass",
-      "Content and layout polish"
+      "New IA: Case Studies (/case-studies/*) vs Builds (/builds/*), with redirects from the old paths",
+      "Real, data-driven case-study detail pages",
+      "Changelog now renders from data with version, type, and tags",
+      "Security + dependency cleanup across the build"
     ],
-    "url": "https://v2.jessysiete.com"
+    "links": { "branch": "v3" }
   },
   {
-  "version": "2.0.0",
-  "date": "2026-01-22",
-  "name": "Portfolio v2",
-  "type": "major",
-  "highlights": [
-    "Project pages: Pantone 14K, The Pintern",
-    "Performance + layout refinements",
-    "Resume PDF published"
-  ],
-  "links": {
-    "site": "https://v2.jessysiete.com",
-    "tag": "v2.0.0"
+    "id": "v3.0.0-beta.1",
+    "version": "3.0.0-beta.1",
+    "date": "2026-11-21",
+    "type": "new-release",
+    "tags": ["design", "frontend", "accessibility"],
+    "title": "The Workspace Design System",
+    "body": "A Jira/Slack-inspired design-token system now powers every component. Tokens live in src/styles/tokens.css, ship to Figma as DTCG tokens, and are documented in a browsable design-system reference. Nineteen stylesheets migrated; contrast corrected to WCAG AA.",
+    "highlights": [
+      "Semantic design tokens: color (2 themes), type scale, spacing, radii, shadows, motion",
+      "Every component migrated off hardcoded values; several latent CSS bugs fixed",
+      "Figma-ready DTCG tokens + browsable design-system reference",
+      "WCAG AA contrast corrections baked into the palette"
+    ],
+    "links": { "branch": "v3" }
+  },
+  {
+    "id": "v3.0.0-alpha.2",
+    "version": "3.0.0-alpha.2",
+    "date": "2026-05-20",
+    "type": "new-release",
+    "tags": ["navigation", "design", "content"],
+    "title": "Navigation & Information Architecture",
+    "body": "Rebuilt the sidebar with a workspace-style design and IntersectionObserver scroll tracking, established the taxonomy that separates professional case studies from personal builds, and rewrote the hero with a clearer positioning statement.",
+    "highlights": [
+      "Workspace-style sidebar with collapsible sections",
+      "IntersectionObserver-powered scroll tracking",
+      "Case Studies vs Builds taxonomy established",
+      "Hero rewritten with narrative positioning"
+    ],
+    "links": { "branch": "v3" }
+  },
+  {
+    "id": "v3.0.0-alpha.1",
+    "version": "3.0.0-alpha.1",
+    "date": "2026-04-15",
+    "type": "new-release",
+    "tags": ["routing", "frontend"],
+    "title": "V3 Foundation — Routing & Cleanup",
+    "body": "Kicked off the V3 overhaul: fixed route ordering and 404 handling, replaced spacer markup with CSS spacing, and removed unused components — a clean base for the v3 feature work.",
+    "highlights": [
+      "Route catch-all and 404 handling fixed",
+      "CSS-based section spacing replaces <br> chains",
+      "Dead components and imports removed"
+    ],
+    "links": { "branch": "v3" }
+  },
+  {
+    "id": "v2.2.0",
+    "version": "2.2.0",
+    "date": "2026-01-22",
+    "type": "improvement",
+    "tags": ["design", "content"],
+    "title": "Portfolio v2.2 — Polish",
+    "body": "Refined the v2 project pages, tightened the design-system pass, and polished content and layout.",
+    "highlights": [
+      "Project pages refined",
+      "Design-system pass",
+      "Content and layout polish"
+    ],
+    "links": { "site": "https://v2.jessysiete.com" }
+  },
+  {
+    "id": "v2.0.0",
+    "version": "2.0.0",
+    "date": "2026-01-22",
+    "type": "new-release",
+    "tags": ["frontend", "content"],
+    "title": "Portfolio v2",
+    "body": "The second iteration of the portfolio: dedicated project pages (Pantone 14K, The Pintern), performance and layout refinements, and a published resume.",
+    "highlights": [
+      "Project pages: Pantone 14K, The Pintern",
+      "Performance + layout refinements",
+      "Resume PDF published"
+    ],
+    "links": { "site": "https://v2.jessysiete.com" }
+  },
+  {
+    "id": "v1.0.0",
+    "version": "1.0.0",
+    "date": "2024-08-16",
+    "type": "new-release",
+    "tags": ["frontend"],
+    "title": "Portfolio v1",
+    "body": "The first version of jessysiete.com — a lightweight, responsive landing page built with Vite + React.",
+    "highlights": [
+      "Responsive single-page landing",
+      "Vite + React foundation",
+      "Deployed on Heroku"
+    ],
+    "links": { "site": "https://v1.jessysiete.com" }
   }
-}
 ]
