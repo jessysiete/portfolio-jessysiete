@@ -5,19 +5,19 @@ export default function GitHubProfile() {
   const [profile, setProfile] = useState(null);
   const [repos, setRepos] = useState([]); // State to store repositories
   const username = "jessysiete"; // Replace with your GitHub username
-  const GITHUB_API_KEY = import.meta.env.VITE_GITHUB_API_KEY; // Access token from .env file
-  
+
+  // No auth token: these are public endpoints, and anything bundled into the
+  // client is readable by every visitor. Using an unauthenticated request keeps
+  // the GitHub PAT out of the shipped bundle (JS7-106). Lower rate limit (60/hr)
+  // is acceptable for a public profile view.
   useEffect(() => {
     async function fetchGitHubData() {
       try {
         { /* Fetching Profile and Repos in parallel */ }
+        const headers = { Accept: "application/vnd.github+json" };
         const [profileResponse, reposResponse] = await Promise.all([
-          fetch(`https://api.github.com/users/${username}`, {
-            headers: { Authorization: `Bearer ${GITHUB_API_KEY}` },
-          }),
-          fetch(`https://api.github.com/users/${username}/repos?sort=updated`, {
-            headers: { Authorization: `Bearer ${GITHUB_API_KEY}` },
-          }),
+          fetch(`https://api.github.com/users/${username}`, { headers }),
+          fetch(`https://api.github.com/users/${username}/repos?sort=updated`, { headers }),
         ]);
 
         if (!profileResponse.ok) throw new Error(`GitHub API returned ${profileResponse.status}`);
@@ -35,7 +35,7 @@ export default function GitHubProfile() {
     }
 
     fetchGitHubData();
-  }, [GITHUB_API_KEY]);
+  }, []);
 
   if (!profile) return <p className="gh-no-profile"> 😵 No Github Profile Found 
   <br /> 
