@@ -1,8 +1,10 @@
 /**
- * Portfolio Work Items — IA Taxonomy
+ * Portfolio Work Items — IA Taxonomy (JS7-401)
  *
- * case-study:  Professional narrative work (process, challenges, outcomes)
- * widget:      Personal builds & experiments (code, craft, learning)
+ * case-study:  Professional work from Jessica's product career (resume-backed).
+ *              Lives under /case-studies/*.
+ * build:       Personal, free-time maker & code projects.
+ *              Lives under /builds/*.
  */
 
 export const CASE_STUDIES = [
@@ -12,7 +14,7 @@ export const CASE_STUDIES = [
     title: "From Inbox Chaos to Structured Insight",
     subtitle: "Product Ops & Process Design",
     tags: ["process", "operations"],
-    href: "/projects/case1",
+    href: "/case-studies/inbox-insight",
     image: null,
   },
   {
@@ -21,7 +23,7 @@ export const CASE_STUDIES = [
     title: "Bridging the Global Marketing Gap",
     subtitle: "Product Management & Requirements",
     tags: ["product", "requirements"],
-    href: "/projects/case2",
+    href: "/case-studies/global-marketing",
     image: null,
   },
   {
@@ -30,37 +32,37 @@ export const CASE_STUDIES = [
     title: "The Single Source of Truth",
     subtitle: "Documentation & Knowledge Management",
     tags: ["documentation", "knowledge"],
-    href: "/projects/case3",
+    href: "/case-studies/source-of-truth",
     image: null,
   },
 ];
 
-export const WIDGETS = [
+export const BUILDS = [
   {
-    id: "widget-1",
-    type: "widget",
-    title: "CV Timeline",
-    subtitle: null,
-    tags: [],
-    href: null,
-    image: "/assets/images/project-images/project-1/image-project1.png",
+    id: "pantone14k",
+    type: "build",
+    title: "Pantone 14K Pendant",
+    subtitle: "Design → 3D print → cast gold",
+    tags: ["maker", "3d-print"],
+    href: "/builds/pantone14k",
+    image: "/assets/images/project-images/pantone-pendant/pantone-pendant.png",
   },
   {
-    id: "widget-2",
-    type: "widget",
-    title: "Widget 2",
-    subtitle: null,
-    tags: [],
-    href: null,
-    image: "/assets/images/project-images/project-2/image-project2.png",
+    id: "the-pintern",
+    type: "build",
+    title: "The Pintern",
+    subtitle: "Pin e-commerce: make → sell → market",
+    tags: ["maker", "ecommerce"],
+    href: "/builds/the-pintern",
+    image: "/assets/images/project-images/the-pintern/pintern-pins.png",
   },
   {
-    id: "widget-3",
-    type: "widget",
-    title: "Widget 3",
-    subtitle: null,
-    tags: [],
-    href: null,
-    image: "/assets/images/project-images/project-4/image-project4.png",
+    id: "virtual-simon",
+    type: "build",
+    title: "Virtual Simon",
+    subtitle: "Vanilla-JS memory game",
+    tags: ["code", "javascript"],
+    href: "/builds/virtual-simon",
+    image: "/assets/images/project-images/simon/image-simon.png",
   },
 ];

@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import "./WorkCard.css";
 
+const BADGE_LABELS = { "case-study": "Case Study", build: "Build" };
+
 export default function WorkCard({ type, title, subtitle, tags, href, image }) {
-  const isCaseStudy = type === "case-study";
+  const badgeLabel = BADGE_LABELS[type];
 
   const content = (
     <div className={`work-card work-card--${type}`}>
@@ -25,8 +27,8 @@ export default function WorkCard({ type, title, subtitle, tags, href, image }) {
           </div>
         )}
       </div>
-      {isCaseStudy && (
-        <span className="work-card-badge">Case Study</span>
+      {badgeLabel && (
+        <span className="work-card-badge">{badgeLabel}</span>
       )}
     </div>
   );

@@ -158,7 +158,7 @@ PORTFOLIO_CONTEXT.MD                   # ✨ Positioning/brief handoff from plan
 | 16 | Detail pages `import` images from `public/` (`../../../../public/...`) — Vite anti-pattern; `public/` assets should be referenced by URL | `Low` | JS7-105 |
 
 > [!NOTE]
-> Findings 1–9 are resolved (Phases 0–1). Findings 10–12 remain open (JS7-501, JS7-104, JS7-105). Findings **13–16 are new, surfaced in the 2026-12-01 audit** — #13 is a release-blocker (EPIC-08).
+> Findings 1–9 resolved (Phases 0–1). Of the 2026-12-01 batch: **#11 (JS7-104) and #12 (JS7-105) are now fixed**, and **#13 (JS7-106) is code-complete** (pending token rotation + redeploy). Still open: **#10** (JS7-501 changelog), **#14–16** (folded into JS7-105 ✅ / JS7-204).
 
 ---
 
@@ -280,7 +280,7 @@ Several components exist in the tree but are never rendered:
 | **Priority** | `🔴 High` |
 | **Component** | `src/components/Nav/Nav.jsx`, `src/data/work.js`, `src/pages/App/App.jsx` |
 | **Sprint** | Phase 2 |
-| **Status** | `📋 To Do` |
+| **Status** | `✅ Done` (2026-12-01) |
 
 **Description**
 
@@ -294,10 +294,14 @@ The Case Studies links point to `/projects/case1`, `/projects/case2`, `/projects
 
 **Acceptance Criteria**
 
-- [ ] Reconcile hrefs in **both** `Nav.jsx` and `work.js` with the routes registered in `App.jsx`
-- [ ] Decide the canonical slugs (ties into the `/case-studies/*` rename in JS7-401) and build/stub the 3 case-study detail pages, **or** disable the links until the pages exist
-- [ ] Verify every nav link **and** every homepage card resolves — no silent 404s
-- [ ] Add a smoke test asserting each nav/card href matches a route
+- [x] Reconcile hrefs in **both** `Nav.jsx` and `work.js` with the routes registered in `App.jsx`
+- [x] Canonical slugs chosen and **real detail pages built** — not stubs (now at `/case-studies/*` after the JS7-401 split below)
+- [x] Verify every nav link **and** every homepage card resolves — no silent 404s
+- [x] Smoke test asserts each case-study card href renders its detail page (no 404) + a drift guard that every href maps to defined content
+
+> **✅ Delivered (2026-12-01) — real case-study pages.** One data-driven `CaseStudyPage` component + `src/data/caseStudies.js` (content keyed by slug), routed at the three `/projects/*` slugs above. `Nav.jsx`, `work.js`, and `Breadcrumb.jsx` labels all updated off the dead `case1/2/3` paths. Content follows the brief's Problem → Approach → Artifact → Outcome → Next structure, **sanitized per PORTFOLIO_CONTEXT.MD** (defensible metrics only, original mockups, no confidential data). Built on Workspace tokens; `npm run build` + 6 tests green.
+>
+> Note: immediately followed by the **JS7-401** IA split (below), which moved these to `/case-studies/*` and the personal builds to `/builds/*`, with back-compat redirects from the old `/projects/*` paths.
 
 </details>
 
@@ -604,7 +608,7 @@ The current skills list is a flat `<ul>` of 25 items with no categorization. Gro
 | **Story Points** | `3` |
 | **Component** | Cross-cutting |
 | **Sprint** | Phase 1 |
-| **Status** | `📋 To Do` |
+| **Status** | `✅ Done` (2026-12-01) |
 
 **Description**
 
@@ -626,11 +630,13 @@ Currently, the distinction between "Projects" (Case Studies) and "Widgets" is un
 
 **Acceptance Criteria**
 
-- [ ] Document the IA model (this ticket)
-- [ ] Consistent naming in nav, headings, and routes
-- [ ] Each category has a distinct visual treatment (color, icon, card style)
-- [ ] Route structure reflects taxonomy: `/case-studies/*`, `/builds/*`
-- [ ] Card components unified: one `<WorkCard>` with a `type` prop
+- [x] Document the IA model (this ticket) — codified in `src/data/work.js` (`CASE_STUDIES` / `BUILDS`)
+- [x] Consistent naming in nav, headings, and routes — two buckets everywhere: **Case Studies** (professional) · **Builds** (personal)
+- [x] Each category has a distinct visual treatment — section accent color, card badge (`Case Study` / `Build`), and a one-line kicker under each nav group + grid header *(per-item icons deferred as optional polish)*
+- [x] Route structure reflects taxonomy: `/case-studies/*`, `/builds/*` — old `/projects/*` + `/widgets` redirect to the new homes
+- [x] Card components unified: one `<WorkCard>` with a `type` prop (`case-study` / `build`)
+
+> **✅ Delivered (2026-12-01) — the "Case Studies vs Builds" split.** Chosen naming: **Case Studies** at `/case-studies/*` (resume-backed professional work) and **Builds** at `/builds/*` (free-time projects). Nav restructured into two labeled, color-distinct groups with descriptors (the old collapsible "Projects" group is gone); homepage sections renamed (`#case-studies`, `#builds`); the Builds grid now shows the three real builds (Pantone, Pintern, Simon) as linkable cards. Breadcrumbs read correctly ("Home / Case Studies / …" vs "Home / Builds / …"). Back-compat `<Navigate>` redirects keep every old `/projects/*` and `/widgets` link alive. `npm run build` + 6 tests green.
 
 </details>
 
@@ -1400,7 +1406,7 @@ Every ticket is **done** when:
 | JS7-101 | Routing | 3 | 🔴 | 0 | `✅ Done` |
 | JS7-102 | Routing | 2 | 🟡 | 0 | `✅ Done` |
 | JS7-103 | Routing | 2 | 🟢 | 0 | `✅ Done` |
-| JS7-104 | Routing | 2 | 🔴 | 2 | `📋 To Do` |
+| JS7-104 | Routing | 2 | 🔴 | 2 | `✅ Done` |
 | JS7-105 | Routing | 1 | 🟢 | 2 | `✅ Done` |
 | JS7-201 | Nav | 5 | 🔴 | 1 | `✅ Done` |
 | JS7-202 | Nav | 5 | 🟡 | 1 | `✅ Done` |
@@ -1425,8 +1431,8 @@ Every ticket is **done** when:
 | JS7-107 | Security | 2 | 🟢 | 3 | `📋 To Do` |
 
 **Total:** 26 tickets | **96 story points** | 5 epics-in-flight (EPIC-01→08) · 4 phases
-**Completed:** 14 tickets · 51 pts (53%) · EPIC-07 styling shipped · JS7-105 cleanup done
-**Remaining:** 12 tickets · 45 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog (10) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-104/204/705 (6)
+**Completed:** 15 tickets · 53 pts (55%) · EPIC-07 styling · JS7-105 cleanup · JS7-104 case-study pages
+**Remaining:** 11 tickets · 43 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog (10) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
 
 > [!IMPORTANT]
 > The 2026-12-01 audit added 3 tickets (JS7-106, JS7-107, JS7-204) and 4 findings (#13–16). **JS7-106 is a release blocker** — treat the exposed PAT as compromised and rotate it before anything else.

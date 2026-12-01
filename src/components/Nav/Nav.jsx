@@ -5,36 +5,43 @@ import "./Nav.css";
 
 const SECTIONS = [
   { id: "hero", label: "Home", color: "#17357a" },
-  { id: "projects", label: "Case Studies", color: "#4e6851" },
-  { id: "widgets", label: "Widgets", color: "#4f1f50" },
+  { id: "case-studies", label: "Case Studies", color: "#4e6851" },
+  { id: "builds", label: "Builds", color: "#4f1f50" },
   { id: "about", label: "About", color: "#a1281a", route: "/about" },
   { id: "changelog", label: "Changelog", color: "#951297" },
 ];
 
-const CASE_STUDY_LINKS = [
-  { path: "/projects/case1", label: "Inbox to Insight" },
-  { path: "/projects/case2", label: "Global Marketing Gap" },
-  { path: "/projects/case3", label: "Source of Truth" },
-];
-
-const PROJECT_LINKS = [
-  { path: "/projects/pantone14k", label: "Pantone 14K" },
-  { path: "/projects/the-pintern", label: "The Pintern" },
-  { path: "/projects/virtual-simon", label: "Virtual Simon" },
-];
-
-const PROJECT_SUBMENU_COLOR = "#c97a2e";
+// Inline submenus per section. Case Studies = professional (resume) work;
+// Builds = personal, free-time projects. (JS7-401)
+const SUBMENUS = {
+  "case-studies": {
+    kicker: "Professional work",
+    links: [
+      { path: "/case-studies/inbox-insight", label: "Inbox to Insight" },
+      { path: "/case-studies/global-marketing", label: "Global Marketing Gap" },
+      { path: "/case-studies/source-of-truth", label: "Source of Truth" },
+    ],
+  },
+  builds: {
+    kicker: "Free-time builds",
+    links: [
+      { path: "/builds/pantone14k", label: "Pantone 14K" },
+      { path: "/builds/the-pintern", label: "The Pintern" },
+      { path: "/builds/virtual-simon", label: "Virtual Simon" },
+    ],
+  },
+};
 
 const ROUTE_TO_SECTION = {
   "/about": "about",
-  "/widgets": "widgets",
+  "/builds": "builds",
   "/changelog": "changelog",
-  "/projects/pantone14k": "projects",
-  "/projects/the-pintern": "projects",
-  "/projects/virtual-simon": "projects",
-  "/projects/case1": "projects",
-  "/projects/case2": "projects",
-  "/projects/case3": "projects",
+  "/builds/pantone14k": "builds",
+  "/builds/the-pintern": "builds",
+  "/builds/virtual-simon": "builds",
+  "/case-studies/inbox-insight": "case-studies",
+  "/case-studies/global-marketing": "case-studies",
+  "/case-studies/source-of-truth": "case-studies",
 };
 
 export default function Nav() {
@@ -42,21 +49,8 @@ export default function Nav() {
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const [activeSection, setActiveSection] = useState("hero");
-  const [projectsOpen, setProjectsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const observerRef = useRef(null);
-
-  // Auto-expand projects submenu on matching route
-  useEffect(() => {
-    const p = location.pathname;
-    if (
-      p === "/projects/pantone14k" ||
-      p === "/projects/the-pintern" ||
-      p === "/projects/virtual-simon"
-    ) {
-      setProjectsOpen(true);
-    }
-  }, [location.pathname]);
 
   // Close mobile drawer on route change
   useEffect(() => {
@@ -200,7 +194,7 @@ export default function Nav() {
         <ul className="nav-section-list">
           {SECTIONS.map((section) => {
             const isActive = activeSection === section.id;
-            const hasCaseStudySub = section.id === "projects";
+            const submenu = SUBMENUS[section.id];
             return (
               <li key={section.id} className="nav-section-item">
                 <a
@@ -218,15 +212,21 @@ export default function Nav() {
                   <span className="nav-section-label">{section.label}</span>
                 </a>
 
-                {hasCaseStudySub && (
+                {submenu && (
                   <ul className="nav-inline-submenu">
-                    {CASE_STUDY_LINKS.map((cs) => (
-                      <li key={cs.path}>
+                    {submenu.kicker && (
+                      <li className="nav-submenu-kicker" aria-hidden="true">
+                        {submenu.kicker}
+                      </li>
+                    )}
+                    {submenu.links.map((item) => (
+                      <li key={item.path}>
                         <Link
-                          to={cs.path}
-                          className={`nav-submenu-link${location.pathname === cs.path ? " is-active" : ""}`}
+                          to={item.path}
+                          className={`nav-submenu-link${location.pathname === item.path ? " is-active" : ""}`}
+                          style={{ "--accent": section.color }}
                         >
-                          {cs.label}
+                          {item.label}
                         </Link>
                       </li>
                     ))}
@@ -236,38 +236,6 @@ export default function Nav() {
             );
           })}
         </ul>
-
-        {/* Collapsible projects submenu */}
-        <div className="nav-submenu">
-          <button
-            className="nav-submenu-toggle"
-            onClick={() => setProjectsOpen((o) => !o)}
-            aria-expanded={projectsOpen}
-          >
-            <span
-              className="nav-section-dot nav-submenu-dot"
-              style={{ "--dot-color": PROJECT_SUBMENU_COLOR }}
-            />
-            <span className={`nav-submenu-arrow${projectsOpen ? " is-open" : ""}`}>
-              &#9656;
-            </span>
-            <span className="nav-section-label">Projects</span>
-          </button>
-          {projectsOpen && (
-            <ul className="nav-submenu-list">
-              {PROJECT_LINKS.map((p) => (
-                <li key={p.path} className="nav-submenu-item">
-                  <Link
-                    to={p.path}
-                    className={`nav-submenu-link${location.pathname === p.path ? " is-active" : ""}`}
-                  >
-                    {p.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
 
         {/* Bottom utility row */}
         <div className="nav-utility">

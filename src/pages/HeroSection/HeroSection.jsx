@@ -51,7 +51,7 @@ export default function HeroSection() {
             problem — from the user story to the deployment pipeline.
           </p>
           <div className="hero-ctas">
-            <a href="#projects" className="hero-cta hero-cta--primary">
+            <a href="#case-studies" className="hero-cta hero-cta--primary">
               Case Studies
             </a>
             <Link to="/about" className="hero-cta hero-cta--secondary">

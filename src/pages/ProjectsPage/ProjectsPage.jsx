@@ -4,12 +4,13 @@ import { CASE_STUDIES } from "../../data/work";
 
 export default function ProjectsPage() {
   return (
-    <section id="projects">
+    <section id="case-studies">
       <div className="projects-page">
         <header className="ProjectsHeader">
           <h1 className="Heading--2">
             <span>Case Studies</span>
           </h1>
+          <p className="section-kicker">Professional work from my product career</p>
         </header>
         <p className="projects-about">
           My Technical Product background, Product Operations experience, and

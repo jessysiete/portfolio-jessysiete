@@ -215,6 +215,15 @@
   gap: 1px;
 }
 
+/* Group descriptor above a submenu's links (JS7-401) */
+.nav-submenu-kicker {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide, 0.04em);
+  color: var(--color-text-muted);
+  padding: 2px 0 3px;
+}
+
 /* ── Collapsible submenu (Projects) ── */
 .nav-submenu {
   margin-top: var(--space-md);

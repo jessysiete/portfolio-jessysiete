@@ -1,18 +1,43 @@
 import { screen, within } from "@testing-library/react";
 import App from './pages/App/App';
 import { renderWithRouter } from "./test-utils";
+import { CASE_STUDIES } from "./data/work";
+import { CASE_STUDY_DETAILS } from "./data/caseStudies";
 
 describe("App routing", () => {
   test("renders nav without crashing", () => {
     renderWithRouter(<App />, { route: "/" });
 
     const nav = screen.getByRole("navigation", { name: /primary/i });
-    expect(within(nav).getByText(/projects/i)).toBeInTheDocument();
+    expect(within(nav).getByText("Case Studies")).toBeInTheDocument();
+    expect(within(nav).getByText("Builds")).toBeInTheDocument();
   });
 
-  test("renders widgets page at /widgets", () => {
-    renderWithRouter(<App />, { route: "/widgets" });
-    expect(screen.getByText(/widgets/i)).toBeInTheDocument();
+  test("renders builds page at /builds", () => {
+    renderWithRouter(<App />, { route: "/builds" });
+    expect(
+      screen.getByRole("heading", { level: 1, name: /builds/i })
+    ).toBeInTheDocument();
+  });
+
+  // JS7-104: every case-study card href must resolve to its detail page, not a 404.
+  test.each(CASE_STUDIES.map((cs) => [cs.href, cs.title]))(
+    "case-study href %s renders its detail page (no 404)",
+    (href, title) => {
+      renderWithRouter(<App />, { route: href });
+      expect(
+        screen.getByRole("heading", { level: 1, name: title })
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/this page doesn't exist/i)).not.toBeInTheDocument();
+    }
+  );
+
+  // Guard against drift between the card data and the detail content.
+  test("every case-study href maps to defined detail content", () => {
+    for (const cs of CASE_STUDIES) {
+      const slug = cs.href.replace("/case-studies/", "");
+      expect(CASE_STUDY_DETAILS[slug]).toBeDefined();
+    }
   });
 });
 

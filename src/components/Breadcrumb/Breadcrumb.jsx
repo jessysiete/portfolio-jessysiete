@@ -3,9 +3,14 @@ import "./Breadcrumb.css";
 
 const ROUTE_LABELS = {
   projects: "Projects",
+  "case-studies": "Case Studies",
+  builds: "Builds",
   "pantone14k": "Pantone 14K",
   "the-pintern": "The Pintern",
   "virtual-simon": "Virtual Simon",
+  "inbox-insight": "From Inbox Chaos to Structured Insight",
+  "global-marketing": "Bridging the Global Marketing Gap",
+  "source-of-truth": "The Single Source of Truth",
   widgets: "Widgets",
   changelog: "Changelog",
 };

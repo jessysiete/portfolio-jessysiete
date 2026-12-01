@@ -16,3 +16,11 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Section descriptor under a grid heading (Case Studies / Builds) — JS7-401 */
+.section-kicker {
+  margin: var(--space-2xs, 4px) 0 0;
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--color-text-secondary);
+}
