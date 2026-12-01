@@ -1,8 +1,5 @@
 import "./ChangelogPage.css";
 import ChangelogFilters from "../../components/ChangelogFilters/ChangelogFilters";
-import Project1Card from "../../components/ProjectCard/Project1/Project1";
-import Project2Card from "../../components/ProjectCard/Project2/Project2";
-import Project4Card from "../../components/ProjectCard/Project4/Project4";
 
 export default function ChangelogPage() {
   return (
@@ -19,43 +16,26 @@ export default function ChangelogPage() {
               className="LinkMono LinkMono--muted LinkUnderline"
               target="_blank"
               rel="noreferrer"
-            > Version 1 -
+            >
+              Version 1
             </a>
-
+            <span className="LinkMono LinkMono--muted"> — </span>
             <a
               href="https://v2.jessysiete.com/"
               className="LinkMono LinkMono--muted LinkUnderline"
               target="_blank"
               rel="noreferrer"
-            > - Version 2 -
+            >
+              Version 2
             </a>
           </div>
         </header>
 
-        {/* Filters */}
         <ChangelogFilters
           onChange={(filters) => {
-            // Next: connect this to your changelog items (type/tags/operator)
-            // console.log(filters);
+            // JS7-502: wire filters to changelog entries
           }}
         />
-
-
-{/* 	
-	1. Decide my data contract for changelog items (even if it’s a local JSON file first), e.g.:
-2.	In ChangelogPage.jsx, keep the filters in state and filter the items list:
-
-	•	type filter (all vs specific)
-	•	tags filter (operator === "or" = any tag matches, and = all tags match)
-
-	3.	Once that works locally, you can optionally fetch from an RSS or GitHub API later, but the UI won’t need to change.
-
-⸻
- */}
-
-
-{/* end of filters */}
-
 
         <p className="changelog-about">
           Another thing I built for fun and learning.
@@ -63,16 +43,11 @@ export default function ChangelogPage() {
           👩🏼‍🍳
         </p>
 
+        {/* JS7-501: Changelog entries will be rendered here from data */}
         <section className="changelog-grid">
-          <div className="one">
-            <Project1Card />
-          </div>
-          <div className="two">
-            <Project2Card />
-          </div>
-          <div className="four">
-            <Project4Card />
-          </div>
+          <p style={{ opacity: 0.5, fontFamily: "monospace", fontSize: "0.85rem" }}>
+            Changelog entries coming soon — see V3_ROADMAP.md JS7-501
+          </p>
         </section>
       </div>
     </section>

@@ -1,26 +1,26 @@
 import "./PinternProjectPage.css";
 import { useState } from "react";
-import CloseProject from "../../../components/ButtonCloseProject/CloseProject";
-import pinternPins from "../../../../public/assets/images/project-images/the-pintern/pintern-pins.png";
-import pinternGotEm from "../../../../public/assets/images/project-images/the-pintern/pintern-got-em.png";
-import pinternLPiU from "../../../../public/assets/images/project-images/the-pintern/pintern-lpiu.png";
-import pinternTabling from "../../../../public/assets/images/project-images/the-pintern/pintern-tabling.png";
-import pinternGreekWood from "../../../../public/assets/images/project-images/the-pintern/pintern-greek-wood-pins.png";
-import pinternGreekEnamel from "../../../../public/assets/images/project-images/the-pintern/pintern-greek-pins.png";
-import pinternVector from "../../../../public/assets/images/project-images/the-pintern/pintern-vector-design.png";
-import pinternVector2 from "../../../../public/assets/images/project-images/the-pintern/pintern-vector-design-2.png";
-import pinternPinLit from "../../../../public/assets/images/project-images/the-pintern/pintern-pin-lit.png";
-import pinternBook from "../../../../public/assets/images/project-images/the-pintern/pintern-book-pin-game.png";
-import pinternBook2 from "../../../../public/assets/images/project-images/the-pintern/pintern-book-pin-game-back.png";
-import pinternLogoVideo from "../../../../public/assets/images/project-images/the-pintern/pintern-logo-design.mp4";
-import pinternBuzzfeed from "../../../../public/assets/images/project-images/the-pintern/pintern-feature-buzzfeed.png";
-import pinternOrderPackages from "../../../../public/assets/images/project-images/the-pintern/pintern-order-packages.png";
-import pinternEtsyAnalytics from "../../../../public/assets/images/project-images/the-pintern/pintern-etsy-analytics-2001.png";
-import pinternLaserCut from "../../../../public/assets/images/project-images/the-pintern/pintern-laser-cut.mp4";
+import Breadcrumb from "../../../components/Breadcrumb/Breadcrumb";
+const pinternPins = "/assets/images/project-images/the-pintern/pintern-pins.png";
+const pinternGotEm = "/assets/images/project-images/the-pintern/pintern-got-em.png";
+const pinternLPiU = "/assets/images/project-images/the-pintern/pintern-lpiu.png";
+const pinternTabling = "/assets/images/project-images/the-pintern/pintern-tabling.png";
+const pinternGreekWood = "/assets/images/project-images/the-pintern/pintern-greek-wood-pins.png";
+const pinternGreekEnamel = "/assets/images/project-images/the-pintern/pintern-greek-pins.png";
+const pinternVector = "/assets/images/project-images/the-pintern/pintern-vector-design.png";
+const pinternVector2 = "/assets/images/project-images/the-pintern/pintern-vector-design-2.png";
+const pinternPinLit = "/assets/images/project-images/the-pintern/pintern-pin-lit.png";
+const pinternBook = "/assets/images/project-images/the-pintern/pintern-book-pin-game.png";
+const pinternBook2 = "/assets/images/project-images/the-pintern/pintern-book-pin-game-back.png";
+const pinternLogoVideo = "/assets/images/project-images/the-pintern/pintern-logo-design.mp4";
+const pinternBuzzfeed = "/assets/images/project-images/the-pintern/pintern-feature-buzzfeed.png";
+const pinternOrderPackages = "/assets/images/project-images/the-pintern/pintern-order-packages.png";
+const pinternEtsyAnalytics = "/assets/images/project-images/the-pintern/pintern-etsy-analytics-2001.png";
+const pinternLaserCut = "/assets/images/project-images/the-pintern/pintern-laser-cut.mp4";
 
-import pantoneMold from "../../../../public/assets/images/project-images/pantone-pendant/pantone-mold.png";
-import pantoneRawGold from "../../../../public/assets/images/project-images/pantone-pendant/pantone-raw-gold.png";
-import pantoneFinalJess from "../../../../public/assets/images/project-images/pantone-pendant/pantone-final-jess.png";
+const pantoneMold = "/assets/images/project-images/pantone-pendant/pantone-mold.png";
+const pantoneRawGold = "/assets/images/project-images/pantone-pendant/pantone-raw-gold.png";
+const pantoneFinalJess = "/assets/images/project-images/pantone-pendant/pantone-final-jess.png";
 
 export default function PinternProjectPage() {
   const images = [
@@ -39,7 +39,7 @@ export default function PinternProjectPage() {
       <div className="page-title-pintern">
         <h1 className="pintern-project-title">The Pintern</h1>
       </div>
-      <CloseProject />
+      <Breadcrumb />
       <div className="pintern-project-page">
         <section className="pintern-hero-section">
           <div className="pintern-hero-image">

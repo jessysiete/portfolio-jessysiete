@@ -5,18 +5,18 @@ import Pdf from "../../assets/Documents/resume.pdf";
 export default function Footer() {
   return (
     <footer className="Footer">
-      <div className="footer-content">
+      {/* <div className="footer-content"> */}
         {/* resume button */}
-          <a href={Pdf} target="blank" rel="noopener noreferrer"
+          {/* <a href={Pdf} target="blank" rel="noopener noreferrer"
           className="resume-link">
         <button className="footer-button">View PDF Resume
         </button>
-          </a>
+          </a> */}
 
 {/* contact button */}
- <a href="mailto:jessica@jessysiete.com?subject=Greetings"><button className="footer-button">Contact</button></a>
+ {/* <a href="mailto:jessica@jessysiete.com?subject=Greetings"><button className="footer-button">Contact</button></a> */}
 
-      </div>
+      {/* </div> */}
 
     </footer>
     

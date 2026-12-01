@@ -6,7 +6,7 @@ describe("App routing", () => {
   test("renders nav without crashing", () => {
     renderWithRouter(<App />, { route: "/" });
 
-    const nav = screen.getByRole("navigation");
+    const nav = screen.getByRole("navigation", { name: /primary/i });
     expect(within(nav).getByText(/projects/i)).toBeInTheDocument();
   });
 

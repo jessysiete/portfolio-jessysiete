@@ -1,72 +1,104 @@
-import "./HeroSection.css";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import ProjectsPage from "../ProjectsPage/ProjectsPage";
+import "./HeroSection.css";
 
-export default function HeroPage() {
+const SKILL_CATEGORIES = [
+  {
+    label: "Languages",
+    items: ["HTML5", "CSS3", "JavaScript", "Python", "SQL"],
+  },
+  {
+    label: "Frameworks",
+    items: ["React", "NextJS", "NodeJS", "ExpressJS", "Vite"],
+  },
+  {
+    label: "Styling",
+    items: ["TailwindCSS", "Bootstrap"],
+  },
+  {
+    label: "Data & APIs",
+    items: ["GraphQL", "MongoDB"],
+  },
+  {
+    label: "DevOps",
+    items: ["Git", "Heroku", "Docker"],
+  },
+  {
+    label: "Design",
+    items: ["Figma"],
+  },
+  {
+    label: "Product & Ops",
+    items: ["Jira", "Confluence", "Asana", "Lattice", "Zendesk", "Salesforce", "Hubspot"],
+  },
+];
+
+export default function HeroSection() {
+  const [skillsOpen, setSkillsOpen] = useState(false);
+
   return (
-    <>
-        <section id="hero">
-      <div className="home-page">
-        <div className="content-home">
-          <div className="intro-home">
-            <strong className="intro-home-heading">Hello, my name is <select>
-              <option value="Jessica">Jessica</option>
-              <option value="Jessica">Jessy</option>
-              <option value="Jessica">Jess</option>
-              </select><br />
-              {/* Jessica */}
-Welcome to my online space.
-              </strong>
-        
-            </div>
-          
-          <div className="tech-stack" aria-label="list of skills that Jessica Mendez provides">
-          <ul className="skills-list" > 
-            <li className="skill-item-heading">Skills & Tech Stack</li>
-            <li className="skill-item">HTML5</li>
-            <li className="skill-item">CSS3</li>
-            <li className="skill-item">JavaScript</li>
-            <li className="skill-item">Python</li>
-            <li className="skill-item">SQL</li>
-            <li className="skill-item">React</li>
-            <li className="skill-item">Vite</li>
-            <li className="skill-item">NextJS</li>
-            <li className="skill-item">NodeJS</li>
-            <li className="skill-item">ExpressJS</li>
-            <li className="skill-item">GraphQL</li>
-            <li className="skill-item">TailwindCSS</li>
-            <li className="skill-item">Bootstrap</li>
-            <li className="skill-item">Git Control</li>
-            <li className="skill-item">Heroku</li>
-            <li className="skill-item">Docker</li>
-            <li className="skill-item">MongoDB</li>
-            <li className="skill-item">Figma</li>
-            <li className="skill-item">Jira</li>
-            <li className="skill-item">Confluence</li>
-            <li className="skill-item">Asana</li>
-            <li className="skill-item">Lattice</li>
-            <li className="skill-item">Zendesk</li>
-            <li className="skill-item">Salesforce</li>
-            <li className="skill-item">Hubspot</li>
-            <li className="skill-item">VS Code</li>
-          </ul>
-</div>
-        </div>
-        <div className="shapes">
-          <div className="trapezoid"></div>
-          <div className="triangle"></div>
-          <div className="circle"></div>
-          <div className="square"></div>
+    <section id="hero">
+      <div className="hero-page">
+        <div className="hero-intro">
+          <h1 className="hero-name" title="Also goes by Jessy or Jess">
+            Jessica Mendez
+          </h1>
+          <p className="hero-role">Technical Product × Full-Stack Developer</p>
+          <p className="hero-bio">
+            I build tools, systems, and experiences at the intersection of
+            product thinking and engineering craft. My background in Product
+            Operations and Human-Centered Design shapes how I approach every
+            problem — from the user story to the deployment pipeline.
+          </p>
+          <div className="hero-ctas">
+            <a href="#projects" className="hero-cta hero-cta--primary">
+              Case Studies
+            </a>
+            <Link to="/about" className="hero-cta hero-cta--secondary">
+              About
+            </Link>
+            <a
+              href="/assets/Documents/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-cta hero-cta--secondary"
+            >
+              Resume
+            </a>
+          </div>
         </div>
 
+        {/* Collapsible skills */}
+        <div className="hero-skills">
+          <button
+            className="hero-skills-toggle"
+            onClick={() => setSkillsOpen((o) => !o)}
+            aria-expanded={skillsOpen}
+          >
+            <span className={`hero-skills-arrow${skillsOpen ? " is-open" : ""}`}>
+              &#9656;
+            </span>
+            Skills &amp; Tech Stack
+          </button>
+
+          {skillsOpen && (
+            <div className="hero-skills-grid">
+              {SKILL_CATEGORIES.map((cat) => (
+                <div key={cat.label} className="hero-skill-group">
+                  <h3 className="hero-skill-group-label">{cat.label}</h3>
+                  <ul className="hero-skill-list">
+                    {cat.items.map((item) => (
+                      <li key={item} className="hero-skill-item">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-        </section>
-    </>
+    </section>
   );
 }
-
-{/* a full stack web developer with a passion for creating
-beautiful and functional web applications. I have experience with
-HTML, CSS, JavaScript, React, Node, Express, and MongoDB. I am
-always looking for new opportunities to learn and grow as a
-developer. */}

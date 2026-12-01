@@ -38,3 +38,21 @@ Object.defineProperty(globalThis, "localStorage", {
 beforeEach(() => {
   globalThis.localStorage.clear();
 });
+
+// jsdom doesn't implement IntersectionObserver, which Nav.jsx uses on mount.
+// Provide a no-op stub so component tests don't throw.
+if (typeof globalThis.IntersectionObserver === "undefined") {
+  class IntersectionObserverStub {
+    constructor() {}
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  }
+  Object.defineProperty(globalThis, "IntersectionObserver", {
+    value: IntersectionObserverStub,
+    writable: true,
+  });
+}

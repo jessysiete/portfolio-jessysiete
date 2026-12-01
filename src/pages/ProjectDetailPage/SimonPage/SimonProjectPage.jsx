@@ -1,10 +1,10 @@
 import "./SimonProjectPage.css";
 import { useState } from "react";
-import CloseProject from "../../../components/ButtonCloseProject/CloseProject";
-import pinternPins from "../../../../public/assets/images/project-images/the-pintern/pintern-pins.png";
-import pinternGotEm from "../../../../public/assets/images/project-images/the-pintern/pintern-got-em.png";
-import pinternLPiU from "../../../../public/assets/images/project-images/the-pintern/pintern-lpiu.png";
-import pinternTabling from "../../../../public/assets/images/project-images/the-pintern/pintern-tabling.png";
+import Breadcrumb from "../../../components/Breadcrumb/Breadcrumb";
+const pinternPins = "/assets/images/project-images/the-pintern/pintern-pins.png";
+const pinternGotEm = "/assets/images/project-images/the-pintern/pintern-got-em.png";
+const pinternLPiU = "/assets/images/project-images/the-pintern/pintern-lpiu.png";
+const pinternTabling = "/assets/images/project-images/the-pintern/pintern-tabling.png";
 
 export default function SimonProjectPage() {
   return (
@@ -13,7 +13,7 @@ export default function SimonProjectPage() {
       <div className="page-title-simon">
         <h1 className="simon-project-title">Virtual Simon</h1>
       </div>
-      <CloseProject />
+      <Breadcrumb />
       <div className="simon-project-page">
         <section className="simon-hero-section">
           <div className="simon-hero-image">

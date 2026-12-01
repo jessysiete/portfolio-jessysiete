@@ -17,11 +17,14 @@
 ---
 
 > [!NOTE]
-> This document serves as the single source of truth for the **V3 portfolio overhaul**. Each work item is structured as a draft Jira ticket — ready to be imported into a project board or referenced in the site's own changelog. Updated **2026-11-21**.
+> This document serves as the single source of truth for the **V3 portfolio overhaul**. Each work item is structured as a draft Jira ticket — ready to be imported into a project board or referenced in the site's own changelog. Updated **2026-12-01** (full audit).
 >
-> **Latest:** EPIC-07 (Styling System Refresh) is complete. The design-token architecture (JS7-701), the full component migration (JS7-702), and a new browsable design-system reference + Figma tokens (JS7-704) have shipped on `v3`. Nineteen stylesheets now consume semantic tokens; several latent CSS bugs were fixed in passing.
+> **Latest:** EPIC-07 (Styling System Refresh) is complete. The design-token architecture (JS7-701), the full component migration (JS7-702), and a new browsable design-system reference + Figma tokens (JS7-704) have shipped on `v3`. The design library now also lives in-repo at `design-library/`.
 >
-> **Next up:** 🎯 **EPIC-05 — Changelog System** (JS7-501 → 502 → 503), then the JS7-703 responsive pass and the Phase 3 backend. New tickets JS7-104 (nav → detail-page route mismatch) and JS7-105 (junk dependencies) were raised during the styling work.
+> **Next up:** 🔥 **EPIC-08 — Security & Hardening (JS7-106)** jumps the queue: a GitHub Personal Access Token is baked into the client bundle and served to every visitor. **Rotate the token now**, then: 🎯 **EPIC-05 — Changelog System** (JS7-501 → 502 → 503), the JS7-703 responsive pass, and the Phase 3 backend.
+
+> [!CAUTION]
+> **🔓 Secret exposed in production.** `src/pages/GitHubProfileSection/GitHubProfileSection.jsx` reads a GitHub PAT via `import.meta.env.VITE_GITHUB_API_KEY`. Vite **inlines every `VITE_`-prefixed variable into the client bundle at build time** — the token string is literally present in the shipped `dist/assets/index-*.js` and sent in an `Authorization: Bearer` header the browser can read. Anyone can extract it from view-source. **Action:** revoke/rotate the PAT immediately, then fix per **JS7-106**. (Note: the public GitHub user/repo endpoints this page hits don't require a token at all.)
 
 ---
 
@@ -38,6 +41,7 @@
   - [EPIC-05: Changelog System](#epic-05--changelog-system)
   - [EPIC-06: Admin & Full-Stack Expansion](#epic-06--admin--full-stack-expansion)
   - [EPIC-07: Styling System Refresh](#epic-07--styling-system-refresh)
+  - [EPIC-08: Security & Hardening](#epic-08--security--hardening) 🔴
 - [Dependency Graph](#-dependency-graph)
 - [Definition of Done](#-definition-of-done)
 - [Changelog Draft Entries](#-changelog-draft-entries)
@@ -63,7 +67,7 @@ jessysiete.com (v3)
 ├── Frontend ─────── React 18 + Vite 6 + React Router 7
 ├── Styling ──────── Design tokens ✅ src/styles/tokens.css + DTCG tokens.json (Figma)
 ├── Data ─────────── Local JSON (→ API / CMS in Phase 3)
-├── API Layer ────── GitHub REST via Octokit (→ Express/Node backend)
+├── API Layer ────── GitHub REST via raw fetch ⚠️ token in client (JS7-106) (→ Express/Node backend)
 ├── Hosting ──────── Static (→ Full-stack deploy target TBD)
 └── Theme ────────── Light/Dark with CSS custom properties
 ```
@@ -85,30 +89,42 @@ src/
 │   ├── App/
 │   │   ├── App.jsx                    # Shell: sidebar + <Routes>
 │   │   └── App.css                    # @import tokens.css; legacy vars bridged
-│   ├── Home/HomePage.jsx              # Single-page scroll (all sections)
+│   ├── Home/HomePage.jsx              # Single-page scroll (Hero→Projects→Widgets→About→Changelog)
 │   ├── HeroSection/HeroSection.jsx    # Positioning + categorized skills
-│   ├── GitHubProfileSection/          # Live GitHub profile (raw fetch)
-│   ├── AboutSection/                  # ✨ Wraps the GitHub section
-│   ├── ProjectsPage/ProjectsPage.jsx  # Case study WorkCards
+│   ├── GitHubProfileSection/          # ⚠️ Live GitHub profile (raw fetch, token in Bearer header — JS7-106)
+│   ├── AboutSection/                  # ✨ Wraps the GitHub section — also mounted at /about route
+│   ├── ProjectsPage/ProjectsPage.jsx  # Case study WorkCards (hrefs 404 — JS7-104)
 │   ├── WidgetsPage/WidgetsPage.jsx    # Widget WorkCards
-│   ├── ChangelogPage/ChangelogPage.jsx# Filters UI (data wiring pending — JS7-501)
+│   ├── ChangelogPage/ChangelogPage.jsx# Filters UI + placeholder (data wiring pending — JS7-501)
 │   ├── NotFoundPage/                  # ✨ 404 page (JS7-101)
+│   ├── Release/Release.jsx            # ⚠️ EMPTY stub — dead file, never imported (JS7-105)
 │   └── ProjectDetailPage/
-│       ├── PantonePage/               # Pantone 14K deep dive
-│       ├── PinternPage/               # The Pintern deep dive
-│       └── SimonPage/                 # Virtual Simon deep dive
+│       ├── PantonePage/               # Pantone 14K deep dive (+ Breadcrumb)
+│       ├── PinternPage/               # The Pintern deep dive (+ Breadcrumb)
+│       └── SimonPage/                 # Virtual Simon deep dive (+ Breadcrumb)
 ├── components/
 │   ├── Nav/Nav.jsx                    # IntersectionObserver sidebar / drawer / dot-rail
-│   ├── Breadcrumb/                    # ✨ Auto route trail (JS7-203)
-│   ├── ScrollRedirect/               # ✨ Navigate-then-scroll helper
+│   ├── Breadcrumb/                    # ✨ Auto route trail — live on all 3 detail pages (JS7-203)
+│   ├── ScrollRedirect/               # ✨ Navigate-then-scroll helper (used by /projects)
 │   ├── Footer/Footer.jsx             # Desktop footer (content WIP)
-│   ├── Toggle/Toggle.jsx             # Theme switcher (defaults to dark)
-│   ├── ChangelogFilters/             # Type/tag filter dialog
+│   ├── Toggle/Toggle.jsx             # Theme switcher (defaults to dark; non-standard theme= attr — JS7-705)
+│   ├── ChangelogFilters/             # Type/tag filter dialog (GitHub default tags/links — JS7-502)
 │   └── WorkCard/                      # ✨ Unified card (replaced 9 card components — JS7-402)
 └── data/
-    ├── work.js                        # CASE_STUDIES + WIDGETS
-    ├── changelog.json                 # 2 entries + template comment (JS7-501)
-    └── releases.json
+    ├── work.js                        # ✨ CASE_STUDIES + WIDGETS (case-study hrefs 404 — JS7-104)
+    ├── changelog.json                 # ⚠️ Invalid JSON — JS comments + 3 inconsistent schemas (JS7-501)
+    ├── changelog.md                   # ✨ Hand-kept Keep-a-Changelog notes
+    └── releases.json                  # ✨ Release index (3 entries)
+```
+
+**Repo root (new, non-`src/`):**
+
+```
+design-library/                        # ✨ In-repo "Workspace" design system (JS7-704)
+├── README.md · Accessibility.md · Motion.md · Handoff.md
+├── manifest.json · tokens.css · tokens.json
+├── api/ · components/
+PORTFOLIO_CONTEXT.MD                   # ✨ Positioning/brief handoff from planning
 ```
 
 > Removed since the last map: `Header/`, `Contact/`, `ButtonCloseProject/`, `CaseStudyCard/`, and the nine `ProjectCard/` variants (JS7-103, JS7-402).
@@ -126,19 +142,23 @@ src/
 |:-:|:--------|:--------:|:------:|
 | 1 | `/*` catch-all route placed **before** specific routes — may shadow paths | `High` | JS7-101 |
 | 2 | Homepage uses `<br />` tags (×20+) for section spacing instead of CSS | `Medium` | JS7-301 |
-| 3 | ChangelogPage renders **widget cards** instead of actual changelog entries | `High` | JS7-501 |
-| 4 | ChangelogFilters tags are GitHub's defaults (Copilot, Actions, etc.) — not portfolio-relevant | `Medium` | JS7-502 |
+| 3 | ChangelogPage rendered widget cards instead of entries → now a placeholder; real entries still unwired | `High` | JS7-501 |
+| 4 | ChangelogFilters tags are GitHub's defaults (Copilot, Actions, etc.) + GitHub RSS/X links — not portfolio-relevant | `Medium` | JS7-502 |
 | 5 | WidgetsPage contains 15+ trailing `<br />` tags | `Low` | JS7-102 |
 | 6 | 6 unused ProjectCard components still in tree (Pantone, Pintern, Simon, Graphics, Textiles, Gallery) | `Low` | JS7-103 |
 | 7 | `Header` component imported but commented out | `Low` | JS7-103 |
 | 8 | `Contact` component exists but is never used | `Low` | JS7-103 |
 | 9 | Nav scroll detection uses DOM manipulation instead of React state | `Medium` | JS7-201 |
-| 10 | `changelog.json` has a template entry with JS comments (invalid JSON) | `High` | JS7-501 |
-| 11 | Nav links to `/projects/case1\|case2\|case3`, but routes only exist for `pantone14k`/`the-pintern`/`virtual-simon` → those clicks 404 | `High` | JS7-104 |
-| 12 | `package.json` carries junk deps (`"24"`, `"node"`) from accidental installs | `Low` | JS7-105 |
+| 10 | `changelog.json` is invalid JSON (JS comments) with 3 inconsistent entry schemas | `High` | JS7-501 |
+| 11 | Case-study links in **both** `Nav.jsx` and `work.js` point to `/projects/case1\|case2\|case3` — unrouted → every nav link **and** homepage case-study card 404s | `High` | JS7-104 |
+| 12 | `package.json` carries junk deps (`"24"`, `"node"`) **plus** unused `@octokit/rest` (code uses raw `fetch`) and `dotenv` (server-only, no effect in client) | `Low` | JS7-105 |
+| 13 | 🔓 **GitHub PAT inlined into the client bundle** via `VITE_GITHUB_API_KEY` — present in shipped `dist/*.js`, sent as a `Bearer` header, readable by anyone. Token is also unnecessary (public endpoints) | `🔴 Critical` | **JS7-106** |
+| 14 | `src/pages/Release/Release.jsx` is an **empty** file — dead stub, never imported | `Low` | JS7-105 |
+| 15 | `AboutSection` is both a homepage section (`id="about"`) and a `/about` route; Nav marks it `route:` so it's excluded from the scroll observer → scrolling past About on the homepage never activates its nav item | `Low` | JS7-204 |
+| 16 | Detail pages `import` images from `public/` (`../../../../public/...`) — Vite anti-pattern; `public/` assets should be referenced by URL | `Low` | JS7-105 |
 
 > [!NOTE]
-> Findings 1–9 are resolved (Phases 0–1). Finding 10 remains open under JS7-501. Findings 11–12 were surfaced during the EPIC-07 styling work.
+> Findings 1–9 are resolved (Phases 0–1). Findings 10–12 remain open (JS7-501, JS7-104, JS7-105). Findings **13–16 are new, surfaced in the 2026-12-01 audit** — #13 is a release-blocker (EPIC-08).
 
 ---
 
@@ -258,20 +278,26 @@ Several components exist in the tree but are never rendered:
 |:------|:------|
 | **Type** | `🐛 Bug` |
 | **Priority** | `🔴 High` |
-| **Component** | `src/components/Nav/Nav.jsx`, `src/pages/App/App.jsx` |
+| **Component** | `src/components/Nav/Nav.jsx`, `src/data/work.js`, `src/pages/App/App.jsx` |
 | **Sprint** | Phase 2 |
 | **Status** | `📋 To Do` |
 
 **Description**
 
-The Case Studies submenu in `Nav.jsx` links to `/projects/case1`, `/projects/case2`, `/projects/case3`, but `App.jsx` only defines routes for `pantone14k`, `the-pintern`, and `virtual-simon`. Every one of those nav clicks falls through to `NotFoundPage`. Surfaced during the EPIC-07 pass.
+The Case Studies links point to `/projects/case1`, `/projects/case2`, `/projects/case3`, but `App.jsx` only defines routes for `pantone14k`, `the-pintern`, and `virtual-simon`. Every one of those clicks falls through to `NotFoundPage`.
+
+> **Audit 2026-12-01 — wider than first logged.** The broken slugs appear in **two** places, so the 404s happen both in the sidebar *and* on the homepage:
+> - `Nav.jsx` → `CASE_STUDY_LINKS` (sidebar submenu, lines 14–18)
+> - `work.js` → `CASE_STUDIES[].href` (the `<WorkCard>` links rendered by `ProjectsPage`)
+>
+> There are also no `case1/2/3` detail-page components at all — only the three widget detail pages exist. So this is "links to nonexistent routes," not just "mismatched slugs."
 
 **Acceptance Criteria**
 
-- [ ] Reconcile nav hrefs with the routes actually registered in `App.jsx`
-- [ ] Decide the canonical slugs (ties into the `/case-studies/*` rename in JS7-401)
-- [ ] Verify every nav link resolves — no silent 404s
-- [ ] Add a smoke test asserting each nav href matches a route
+- [ ] Reconcile hrefs in **both** `Nav.jsx` and `work.js` with the routes registered in `App.jsx`
+- [ ] Decide the canonical slugs (ties into the `/case-studies/*` rename in JS7-401) and build/stub the 3 case-study detail pages, **or** disable the links until the pages exist
+- [ ] Verify every nav link **and** every homepage card resolves — no silent 404s
+- [ ] Add a smoke test asserting each nav/card href matches a route
 
 </details>
 
@@ -286,19 +312,28 @@ The Case Studies submenu in `Nav.jsx` links to `/projects/case1`, `/projects/cas
 |:------|:------|
 | **Type** | `🧹 Cleanup` |
 | **Priority** | `🟢 Low` |
-| **Component** | `package.json` |
+| **Component** | `package.json`, `src/pages/Release/`, detail pages |
 | **Sprint** | Phase 2 |
-| **Status** | `📋 To Do` |
+| **Status** | `✅ Done` (2026-12-01) |
 
 **Description**
 
 `package.json` lists two accidental dependencies — `"24": "^0.0.0"` and `"node": "^25.4.0"` — likely from a mistyped `npm install`. They do nothing and muddy the manifest.
 
+> **Audit 2026-12-01 — expanded scope.** Three more dead-weight items found:
+> - **`@octokit/rest`** is a dependency, but `GitHubProfileSection` uses raw `fetch` — Octokit is never imported. (It also becomes moot once JS7-106 removes the authed call.)
+> - **`dotenv`** is a dependency but is server-only; it has no effect in a Vite client build. Remove unless a backend (EPIC-06) will use it.
+> - **`src/pages/Release/Release.jsx`** is a 0-byte empty file, never imported. Delete it.
+> - Detail pages `import` images out of `public/` (`../../../../public/...`) — Vite serves `public/` by URL; importing from it is an anti-pattern. Move the assets under `src/assets/` or reference them by absolute URL.
+
 **Acceptance Criteria**
 
-- [ ] Remove `"24"` and `"node"` from `dependencies`
-- [ ] Reinstall and confirm the lockfile updates cleanly
-- [ ] `npm run build` and `npm test` still pass
+- [x] Remove `"24"` and `"node"` from `dependencies`
+- [x] Remove `@octokit/rest` and `dotenv` *(no backend uses them yet)*
+- [x] Delete the empty `src/pages/Release/Release.jsx`
+- [x] Fix the `public/` image imports on the three detail pages — 38 `import … from ".../public/assets/…"` statements converted to `/assets/…` URL constants (no more dual bundle+copy); assets confirmed served from `dist/assets/images/…`
+- [x] Reinstall and confirm the lockfile updates cleanly *(`npm install` → removed 19 packages, 0 vulnerabilities)*
+- [x] `npm run build` and `npm test` still pass *(build clean; 2/2 tests green)*
 
 </details>
 
@@ -422,6 +457,34 @@ When a user navigates to `/projects/pantone14k`, there's no context for where th
 - [ ] Each segment is a clickable link
 - [ ] Displayed at top of detail pages, above content
 - [ ] Responsive: truncates on mobile with `…` for middle segments
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-204</strong> | 🟢 Low | Reconcile "About" Section vs Route | <code>2 pts</code></summary>
+
+#### JS7-204: Fix About's dual section/route identity
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🐛 Bug` |
+| **Priority** | `🟢 Low` |
+| **Component** | `src/components/Nav/Nav.jsx`, `src/pages/Home/HomePage.jsx` |
+| **Sprint** | Phase 2 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+`AboutSection` (`id="about"`) is rendered **both** as a scroll section inside `HomePage` and as a standalone `/about` route. In `Nav.jsx`, the About entry carries a `route: "/about"`, and the IntersectionObserver explicitly filters out any section with a `route` (`SECTIONS.filter((s) => !s.route)`). Net effect: scrolling past About on the homepage never activates its nav item, and clicking "About" navigates away from the homepage instead of scrolling to the section. Surfaced in the 2026-12-01 audit.
+
+**Acceptance Criteria**
+
+- [ ] Decide About's canonical home: in-page scroll section **or** dedicated route (not both silently)
+- [ ] If it stays a homepage section, drop `route:` so the observer tracks it; if it's a route, remove it from `HomePage`
+- [ ] Nav active state is correct wherever About lives
+- [ ] `GitHubProfileSection` renders once per view (it currently mounts on the homepage *and* the route)
 
 </details>
 
@@ -1099,6 +1162,83 @@ The site toggles a **non-standard** `theme="dark"` attribute on `<html>`. `token
 
 ---
 
+### EPIC-08 — Security & Hardening
+
+> **Goal:** Close the exposed-secret gap and establish a baseline security posture before any backend work. This epic exists because the 2026-12-01 audit found a live credential shipping to browsers — the kind of issue earlier reviews never scoped for.
+
+---
+
+<details open>
+<summary><strong>JS7-106</strong> | 🔴 Critical | Remove Exposed GitHub Token from the Client | <code>3 pts</code></summary>
+
+#### JS7-106: Stop shipping the GitHub PAT to browsers
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🔐 Security` |
+| **Priority** | `🔴 Critical` |
+| **Story Points** | `3` |
+| **Component** | `src/pages/GitHubProfileSection/GitHubProfileSection.jsx`, `.env`, build/deploy |
+| **Sprint** | Phase 2 (immediate) |
+| **Status** | `🟡 Code complete` — **release blocker**: 2 MANUAL steps left (rotate PAT + redeploy) |
+
+**Description**
+
+`GitHubProfileSection.jsx` reads a GitHub Personal Access Token from `import.meta.env.VITE_GITHUB_API_KEY` and sends it in an `Authorization: Bearer` header to `api.github.com`. Because the variable is **`VITE_`-prefixed, Vite statically replaces it with the literal token at build time** and bundles it into the client JavaScript. Verified in this audit: the token string is present in the shipped `dist/assets/index-*.js`, and the `Bearer` header is built client-side. Any visitor can read it from view-source or devtools and use it with the account's full PAT scopes.
+
+**Why this wasn't caught earlier (honest note)**
+
+Phases 0–2 reviews were scoped to routing, dead code, IA, the changelog, and the styling/token migration — there was never a security/secrets pass, and the audit table had no security severity. `.env` is git-ignored, so the value never appeared in a tracked diff, and `dist/` is git-ignored too, so the leak only materializes in the built artifact at deploy time — invisible to a source-only or git-history review that isn't specifically reasoning about Vite's `VITE_` inlining. The tell was in plain sight, though (`// Access token from .env file` next to a `Bearer` header in client code), and it should have been flagged. EPIC-08 exists so secrets handling is now explicitly in scope.
+
+**Acceptance Criteria**
+
+- [x] Remove `VITE_GITHUB_API_KEY` from the client: the public `GET /users/:u` and `/users/:u/repos` endpoints work **unauthenticated** — dropped the `Authorization` header entirely and added `loading`/`error` states + rate-limit (60/hr) handling and an `AbortController`. *(Also removed a re-introduced `const GITHUB_API_KEY = import.meta.env.VITE_GITHUB_API_KEY` line — any reference to that var re-inlines the token even when unused.)*
+- [ ] 🔴 **MANUAL — Rotate/revoke the exposed PAT** (assume compromised). ⚠️ **The code no longer uses the token, but any already-deployed `dist/` still contains it — rotation + a fresh redeploy are both required to actually close the leak**
+- [ ] 🔴 **MANUAL — Redeploy** the freshly-built, token-free bundle (do with rotation, as one action)
+- [ ] *(Optional / future)* If an authenticated/higher-rate call is ever needed, proxy it through the Phase-3 backend (JS7-601) so the token stays server-side; never expose it with a `VITE_` prefix
+- [x] Confirm no secret remains in a fresh `dist/` build — rebuilt and grepped: **0** token prefixes, **0** `VITE_`/`GITHUB_API_KEY` refs, **0** `Authorization`/`Bearer`, **0** `CLIENT_SECRET`
+- [x] Audit `.env` for other secrets (`CLIENT_SECRET` is **not** `VITE_`-prefixed → never reaches the client, confirmed absent from the bundle); dropped now-unused `@octokit/rest` + `dotenv` (and the `"24"`/`"node"` junk — JS7-105), lockfile updated (`removed 19 packages`)
+- [x] Added `.env.example` (names + the `VITE_` warning) and a README "Environment & secrets" note on the inlining rule
+- [x] **Style the new loading state** — added a tokenized `.gh-loading` rule (mono, muted, `prefers-reduced-motion`-guarded pulse) to `GitHubProfileSection.css`; the error path reuses `.gh-no-profile`
+- [x] `npm run build` + `npm test` pass (2/2). Fixed two **pre-existing** test gaps found en route (see note)
+
+> **✅ Code + verification delivered (2026-12-01); two MANUAL steps remain (rotate + redeploy).** The drafted fix is in `GitHubProfileSection.jsx`; the bundle is proven clean locally. Until the live site is rebuilt from this code **and** the PAT is rotated, the deployed leak stands.
+>
+> **Pre-existing test gaps fixed to meet DoD (unrelated to the secret, really JS7-201 Nav drift):** jsdom lacks `IntersectionObserver` → added a stub in `setupTests.js`; and `getByRole("navigation")` was ambiguous now that the page has 3 nav landmarks → gave the sidebar `aria-label="Primary"` (an a11y win for distinct landmark names) and scoped the test to it.
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-107</strong> | 🟢 Low | Security Baseline & Guardrails | <code>2 pts</code></summary>
+
+#### JS7-107: Prevent the next exposed secret
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🔐 Security / 🔧 DevOps` |
+| **Priority** | `🟢 Low` |
+| **Component** | CI, repo config |
+| **Sprint** | Phase 3 |
+| **Status** | `📋 To Do` |
+| **Blocked By** | JS7-106 |
+
+**Description**
+
+Add lightweight guardrails so a credential can't silently ship again. Pairs naturally with the CI work in JS7-603.
+
+**Acceptance Criteria**
+
+- [ ] Secret-scanning step in CI (e.g. `gitleaks`) over source **and** the built `dist/`
+- [ ] Enable GitHub push protection / secret scanning on the repo
+- [ ] Document the rule: only non-sensitive config may use the `VITE_` prefix
+- [ ] `rel="noopener noreferrer"` audit on all `target="_blank"` links (mostly done; verify)
+
+</details>
+
+---
+
 ## 🔗 Dependency Graph
 
 ```mermaid
@@ -1118,11 +1258,15 @@ graph TD
     L --> N[JS7-503: RSS Feed]
     O[JS7-601: Backend API] --> P[JS7-602: Admin Panel]
     O --> Q[JS7-603: Docker/CI]
+    T[JS7-106: Remove Exposed Token] -.optional proxy.-> O
+    T --> U[JS7-107: Security Baseline]
+    Q --> U
 ```
 
 > [!TIP]
 > **Done:** Phases 0–1, plus EPIC-07 styling (JS7-701, JS7-702, JS7-704).
-> **Next order:** JS7-104 (nav route bug) → JS7-501 → JS7-502 → JS7-503 (Changelog System) → JS7-703 (responsive) → Phase 3: JS7-601 → JS7-602 → JS7-603. Pick up JS7-105 / JS7-705 as cleanup whenever.
+> **Do first (blocker):** 🔴 **JS7-106** — rotate the leaked PAT and strip it from the client.
+> **Then:** JS7-104 (nav + card route 404s) → JS7-501 → JS7-502 → JS7-503 (Changelog System) → JS7-703 (responsive) → Phase 3: JS7-601 → JS7-602 → JS7-603 → JS7-107. Pick up JS7-105 / JS7-204 / JS7-705 as cleanup whenever.
 
 ---
 
@@ -1257,10 +1401,11 @@ Every ticket is **done** when:
 | JS7-102 | Routing | 2 | 🟡 | 0 | `✅ Done` |
 | JS7-103 | Routing | 2 | 🟢 | 0 | `✅ Done` |
 | JS7-104 | Routing | 2 | 🔴 | 2 | `📋 To Do` |
-| JS7-105 | Routing | 1 | 🟢 | 2 | `📋 To Do` |
+| JS7-105 | Routing | 1 | 🟢 | 2 | `✅ Done` |
 | JS7-201 | Nav | 5 | 🔴 | 1 | `✅ Done` |
 | JS7-202 | Nav | 5 | 🟡 | 1 | `✅ Done` |
 | JS7-203 | Nav | 2 | 🟢 | 1 | `✅ Done` |
+| JS7-204 | Nav | 2 | 🟢 | 2 | `📋 To Do` |
 | JS7-301 | Homepage | 5 | 🔴 | 1 | `✅ Done` |
 | JS7-302 | Homepage | 3 | 🟡 | 1 | `✅ Done` |
 | JS7-401 | IA | 3 | 🔴 | 1 | `✅ Done` |
@@ -1276,10 +1421,15 @@ Every ticket is **done** when:
 | JS7-703 | Styling | 3 | 🟢 | 2 | `🟡 In Progress` |
 | JS7-704 | Styling | 5 | 🟡 | 2 | `✅ Done` |
 | JS7-705 | Styling | 2 | 🟢 | 2 | `📋 To Do` |
+| JS7-106 | **Security** | 3 | 🔴 | 2 | `🟡 Code complete` ← rotate + redeploy |
+| JS7-107 | Security | 2 | 🟢 | 3 | `📋 To Do` |
 
-**Total:** 23 tickets | **89 story points** | 4 phases
-**Completed:** 13 tickets · 50 pts (56%) · EPIC-07 styling shipped
-**Remaining:** 10 tickets · 39 pts — Changelog (10) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-104/105/705 (5)
+**Total:** 26 tickets | **96 story points** | 5 epics-in-flight (EPIC-01→08) · 4 phases
+**Completed:** 14 tickets · 51 pts (53%) · EPIC-07 styling shipped · JS7-105 cleanup done
+**Remaining:** 12 tickets · 45 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog (10) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-104/204/705 (6)
+
+> [!IMPORTANT]
+> The 2026-12-01 audit added 3 tickets (JS7-106, JS7-107, JS7-204) and 4 findings (#13–16). **JS7-106 is a release blocker** — treat the exposed PAT as compromised and rotate it before anything else.
 
 ---
 

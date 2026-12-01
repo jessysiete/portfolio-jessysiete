@@ -18,6 +18,36 @@
   color: var(--color-error-fg);
 }
 
+/* Loading state for the live GitHub fetch (JS7-106). */
+.gh-loading {
+  display: flex;
+  place-content: center;
+  align-items: center;
+  width: 94%;
+  max-width: 400px;
+  min-height: 50px;
+  margin: 0 auto;
+  padding: var(--space-sm, 8px);
+  font-family: var(--font-mono, monospace);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: bold;
+  color: var(--color-text-secondary, var(--color-text));
+  background-color: var(--color-bg-surface, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gh-loading {
+    animation: gh-loading-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes gh-loading-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
 .gh-intro {
   position: relative;
   display: flex;

@@ -1,18 +1,16 @@
-import { useState } from 'react';
 import './App.css';
-import Header from '../../components/Header/Header';
 import Footer from '../../components/Footer/Footer';
-import { Routes, Route, Navigate } from 'react-router-dom';
-import ProjectsPage from '../ProjectsPage/ProjectsPage';
+import { Routes, Route } from 'react-router-dom';
 import HomePage from '../Home/HomePage';
+import AboutSection from '../AboutSection/AboutSection';
+import WidgetsPage from '../WidgetsPage/WidgetsPage';
+import ChangelogPage from '../ChangelogPage/ChangelogPage';
 import PantoneProjectPage from '../ProjectDetailPage/PantonePage/PantoneProjectPage';
 import PinternProjectPage from '../ProjectDetailPage/PinternPage/PinternProjectPage';
 import SimonProjectPage from '../ProjectDetailPage/SimonPage/SimonProjectPage';
-import WidgetsPage from '../WidgetsPage/WidgetsPage';
-import ChangelogPage from '../ChangelogPage/ChangelogPage';
+import NotFoundPage from '../NotFoundPage/NotFoundPage';
+import ScrollRedirect from '../../components/ScrollRedirect/ScrollRedirect';
 import Nav from '../../components/Nav/Nav';
-import ThemeToggle from '../../components/Toggle/Toggle';
-// 
 
 export default function App() {
   return (
@@ -20,28 +18,23 @@ export default function App() {
     <div className="App-shell">
     <aside className="App-sidebar">
       <Nav />
-      <ThemeToggle />
-      {/* <Header /> */}
     </aside>
     <main className="App-main">
       <Routes>
-      <Route path="/*" element={<Navigate to="/" />} />
       <Route path="/" element={<HomePage />} />
-      <Route path="/projects" element={<Navigate to="/#projects" replace />}/>
-      <Route path="/widgets" element={<WidgetsPage />} />
-      <Route path="/changelog" element={<ChangelogPage />} />
-      {/* <Route path="/widgets" element={<Navigate to="/#widgets" replace />}/> */}
+      <Route path="/projects" element={<ScrollRedirect to="/" hash="#projects" />} />
       <Route path="/projects/pantone14k" element={<PantoneProjectPage />} />
       <Route path="/projects/the-pintern" element={<PinternProjectPage />} />
       <Route path="/projects/virtual-simon" element={<SimonProjectPage />} />
-
-      {/* <Route path="/github" element={<GitHubPage />} /> */}
-      {/* <Route path="/resume" element={<ResumePage />} /> */}
+      <Route path="/widgets" element={<WidgetsPage />} />
+      <Route path="/about" element={<AboutSection />} />
+      <Route path="/changelog" element={<ChangelogPage />} />
+      <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
       </main>
     </div>
       </>
   );
-};
+}
 

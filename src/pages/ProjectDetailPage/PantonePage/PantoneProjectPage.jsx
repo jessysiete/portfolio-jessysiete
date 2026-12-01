@@ -1,21 +1,21 @@
 import "./PantoneProjectPage.css";
 import { useState } from "react";
-import CloseProject from "../../../components/ButtonCloseProject/CloseProject";
-import pantonePendant from "../../../../public/assets/images/project-images/pantone-pendant/pantone-pendant.png";
-import pantoneSky from "../../../../public/assets/images/project-images/pantone-pendant/pantone-sky.png";
-import pantoneWorn from "../../../../public/assets/images/project-images/pantone-pendant/pantone-worn.png";
-import pantoneRender from "../../../../public/assets/images/project-images/pantone-pendant/pantone-render.png";
-import pantoneInspo1 from "../../../../public/assets/images/project-images/pantone-pendant/pantone-inspo-1.png";
-import pantoneInspo2 from "../../../../public/assets/images/project-images/pantone-pendant/pantone-inspo-2.png";
-import pantoneMockup from "../../../../public/assets/images/project-images/pantone-pendant/pantone-mockup.png";
-import pantonePrototype1 from "../../../../public/assets/images/project-images/pantone-pendant/pantone-prototype-1.png";
-import pantonePrototype2 from "../../../../public/assets/images/project-images/pantone-pendant/pantone-prototype-2.png";
-import pantonePrototype3 from "../../../../public/assets/images/project-images/pantone-pendant/pantone-prototype-3.png";
-import pantone3dPrint from "../../../../public/assets/images/project-images/pantone-pendant/pantone-3d-print.png";
-import pantone3dPrint2 from "../../../../public/assets/images/project-images/pantone-pendant/pantone-3d-print2.png";
-import pantoneMold from "../../../../public/assets/images/project-images/pantone-pendant/pantone-mold.png";
-import pantoneRawGold from "../../../../public/assets/images/project-images/pantone-pendant/pantone-raw-gold.png";
-import pantoneFinalJess from "../../../../public/assets/images/project-images/pantone-pendant/pantone-final-jess.png";
+import Breadcrumb from "../../../components/Breadcrumb/Breadcrumb";
+const pantonePendant = "/assets/images/project-images/pantone-pendant/pantone-pendant.png";
+const pantoneSky = "/assets/images/project-images/pantone-pendant/pantone-sky.png";
+const pantoneWorn = "/assets/images/project-images/pantone-pendant/pantone-worn.png";
+const pantoneRender = "/assets/images/project-images/pantone-pendant/pantone-render.png";
+const pantoneInspo1 = "/assets/images/project-images/pantone-pendant/pantone-inspo-1.png";
+const pantoneInspo2 = "/assets/images/project-images/pantone-pendant/pantone-inspo-2.png";
+const pantoneMockup = "/assets/images/project-images/pantone-pendant/pantone-mockup.png";
+const pantonePrototype1 = "/assets/images/project-images/pantone-pendant/pantone-prototype-1.png";
+const pantonePrototype2 = "/assets/images/project-images/pantone-pendant/pantone-prototype-2.png";
+const pantonePrototype3 = "/assets/images/project-images/pantone-pendant/pantone-prototype-3.png";
+const pantone3dPrint = "/assets/images/project-images/pantone-pendant/pantone-3d-print.png";
+const pantone3dPrint2 = "/assets/images/project-images/pantone-pendant/pantone-3d-print2.png";
+const pantoneMold = "/assets/images/project-images/pantone-pendant/pantone-mold.png";
+const pantoneRawGold = "/assets/images/project-images/pantone-pendant/pantone-raw-gold.png";
+const pantoneFinalJess = "/assets/images/project-images/pantone-pendant/pantone-final-jess.png";
 
 export default function PantoneProjectPage() {
   const images = [
@@ -34,7 +34,7 @@ export default function PantoneProjectPage() {
         <div className="page-title-pantone">
           <h1 className="pantone-project-title">Pantone 14k Pendant</h1>
         </div>
-        <CloseProject />
+        <Breadcrumb />
       <div className="pantone-project-page">
         <section className="pantone-hero-section">
           <div className="pantone-hero-image">

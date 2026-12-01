@@ -24,6 +24,14 @@ Additionally, I needed an upgrade! My first React projects were coded using sand
 <br>
 
 
+### Environment & secrets
+
+Copy `.env.example` to `.env` (git-ignored) if you need local config.
+
+> ⚠️ **Vite inlines any `VITE_`-prefixed variable into the client bundle at build time**, where it is publicly readable. Never put a secret (token, API key, password) behind a `VITE_` prefix. The frontend needs no secrets — the GitHub section uses public, unauthenticated endpoints. Server-only values (no `VITE_` prefix) stay out of the client.
+
+<hr>
+
 ### Credits
 🏗️ Built using [Vite + React](https://github.com/SafdarJamal/vite-template-react) template with [degit](https://github.com/Rich-Harris/degit).
 
