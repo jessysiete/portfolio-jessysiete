@@ -20,6 +20,9 @@ function formatDate(iso) {
 export default function ChangelogEntry({ entry }) {
   const { version, date, type, title, body, highlights = [], tags = [], links } = entry;
   const typeLabel = TYPE_LABELS[type] || type;
+  // "View" points at a shipped, visitable version — so only on new releases.
+  // Improvements and fixes inherit their parent release's site.
+  const showLink = type === "new-release" && Boolean(links?.site);
 
   return (
     <article className="changelog-entry">
@@ -48,7 +51,7 @@ export default function ChangelogEntry({ entry }) {
         </ul>
       )}
 
-      {(tags.length > 0 || links?.site) && (
+      {(tags.length > 0 || showLink) && (
         <div className="changelog-entry-footer">
           {tags.length > 0 && (
             <ul className="changelog-tags" aria-label="Tags">
@@ -57,7 +60,7 @@ export default function ChangelogEntry({ entry }) {
               ))}
             </ul>
           )}
-          {links?.site && (
+          {showLink && (
             <a
               className="changelog-link"
               href={links.site}

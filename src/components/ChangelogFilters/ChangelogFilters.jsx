@@ -8,20 +8,20 @@ const DEFAULT_TYPE_FILTERS = [
   { key: "fixes", label: "Fixes" },
 ];
 
+// Portfolio-relevant defaults (JS7-502). Callers can override via the `tags`
+// prop — ChangelogPage derives the set from the actual entries.
 const DEFAULT_TAGS = [
-  { value: "account-management", label: "Account management" },
-  { value: "actions", label: "Actions" },
-  { value: "application-security", label: "Application Security" },
-  { value: "client-apps", label: "Client apps" },
-  { value: "collaboration-tools", label: "Collaboration tools" },
-  { value: "community-engagement", label: "Community engagement" },
-  { value: "copilot", label: "Copilot" },
-  { value: "ecosystem-and-accessibility", label: "Ecosystem & accessibility" },
-  { value: "enterprise-management-tools", label: "Enterprise management tools" },
-  { value: "platform-governance", label: "Platform governance" },
-  { value: "projects-and-issues", label: "Projects & Issues" },
-  { value: "supply-chain-security", label: "Supply chain security" },
-  { value: "universe25", label: "Universe ‘25" },
+  { value: "frontend", label: "Frontend" },
+  { value: "backend", label: "Backend" },
+  { value: "design", label: "Design & Styling" },
+  { value: "routing", label: "Routing" },
+  { value: "navigation", label: "Navigation" },
+  { value: "content", label: "Content" },
+  { value: "devops", label: "DevOps" },
+  { value: "api", label: "API" },
+  { value: "accessibility", label: "Accessibility" },
+  { value: "performance", label: "Performance" },
+  { value: "security", label: "Security" },
 ];
 
 /**
@@ -33,9 +33,10 @@ const DEFAULT_TAGS = [
  * - onChange: ({ type, operator, tags }) => void (optional)
  */
 export default function ChangelogFilters({
-  rssUrl = "https://github.blog/changelog/feed/",
+  rssUrl = "https://jessysiete.com/changelog.xml",
   typeFilters = DEFAULT_TYPE_FILTERS,
   tags = DEFAULT_TAGS,
+  followLink = { href: "https://github.com/jessysiete", label: "GitHub ↗" },
   onChange,
 }) {
   const dialogRef = useRef(null);
@@ -181,9 +182,16 @@ export default function ChangelogFilters({
 
             <span className="ChangelogFilters-divider">|</span>
 
-            <a className="LinkButtonMono" href="https://x.com/ghchangelog" target="_blank" rel="noreferrer">
-              Follow @ghchangelog on X
-            </a>
+            {followLink && (
+              <a
+                className="LinkButtonMono"
+                href={followLink.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {followLink.label}
+              </a>
+            )}
 
             <button
               type="button"

@@ -16,6 +16,19 @@
     "links": { "branch": "v3" }
   },
   {
+    "id": "v2.2.1",
+    "version": "2.2.1",
+    "date": "2026-12-01",
+    "type": "fix",
+    "tags": ["security", "frontend"],
+    "title": "Security & reliability patch",
+    "body": "The live GitHub profile section now loads through public, unauthenticated endpoints — no credentials ship in the client bundle — with graceful loading and error states.",
+    "highlights": [
+      "GitHub data fetched via public endpoints (no token in the client)",
+      "Added loading and error states to the profile fetch"
+    ]
+  },
+  {
     "id": "v3.0.0-beta.1",
     "version": "3.0.0-beta.1",
     "date": "2026-11-21",
@@ -32,74 +45,82 @@
     "links": { "branch": "v3" }
   },
   {
-    "id": "v3.0.0-alpha.2",
-    "version": "3.0.0-alpha.2",
-    "date": "2026-05-20",
-    "type": "new-release",
-    "tags": ["navigation", "design", "content"],
-    "title": "Navigation & Information Architecture",
-    "body": "Rebuilt the sidebar with a workspace-style design and IntersectionObserver scroll tracking, established the taxonomy that separates professional case studies from personal builds, and rewrote the hero with a clearer positioning statement.",
-    "highlights": [
-      "Workspace-style sidebar with collapsible sections",
-      "IntersectionObserver-powered scroll tracking",
-      "Case Studies vs Builds taxonomy established",
-      "Hero rewritten with narrative positioning"
-    ],
-    "links": { "branch": "v3" }
-  },
-  {
-    "id": "v3.0.0-alpha.1",
-    "version": "3.0.0-alpha.1",
-    "date": "2026-04-15",
-    "type": "new-release",
-    "tags": ["routing", "frontend"],
-    "title": "V3 Foundation — Routing & Cleanup",
-    "body": "Kicked off the V3 overhaul: fixed route ordering and 404 handling, replaced spacer markup with CSS spacing, and removed unused components — a clean base for the v3 feature work.",
-    "highlights": [
-      "Route catch-all and 404 handling fixed",
-      "CSS-based section spacing replaces <br> chains",
-      "Dead components and imports removed"
-    ],
-    "links": { "branch": "v3" }
-  },
-  {
     "id": "v2.2.0",
     "version": "2.2.0",
+    "date": "2026-02-07",
+    "type": "improvement",
+    "tags": ["navigation", "design"],
+    "title": "Side-nav layout",
+    "body": "Reworked the primary navigation into a side-rail layout and tidied the repo ahead of the v3 work.",
+    "highlights": [
+      "Sidebar-style navigation layout",
+      "Repo cleanup (removed the internal project_management directory)"
+    ]
+  },
+  {
+    "id": "v2.1.1",
+    "version": "2.1.1",
+    "date": "2026-01-24",
+    "type": "fix",
+    "tags": ["content", "frontend"],
+    "title": "Footer & copy fixes",
+    "body": "Small post-release fixes: footer text and the GitHub profile fetch error message.",
+    "highlights": [
+      "Footer copy corrections",
+      "Clearer GitHub profile fetch error message"
+    ]
+  },
+  {
+    "id": "v2.1.0",
+    "version": "2.1.0",
     "date": "2026-01-22",
     "type": "improvement",
-    "tags": ["design", "content"],
-    "title": "Portfolio v2.2 — Polish",
-    "body": "Refined the v2 project pages, tightened the design-system pass, and polished content and layout.",
+    "tags": ["navigation", "content"],
+    "title": "Widgets section",
+    "body": "Added a Widgets area to the nav and a /widgets route to showcase smaller builds alongside the project pages.",
     "highlights": [
-      "Project pages refined",
-      "Design-system pass",
-      "Content and layout polish"
-    ],
-    "links": { "site": "https://v2.jessysiete.com" }
+      "Widgets link in the primary navigation",
+      "New /widgets route"
+    ]
   },
   {
     "id": "v2.0.0",
     "version": "2.0.0",
     "date": "2026-01-22",
     "type": "new-release",
-    "tags": ["frontend", "content"],
-    "title": "Portfolio v2",
-    "body": "The second iteration of the portfolio: dedicated project pages (Pantone 14K, The Pintern), performance and layout refinements, and a published resume.",
+    "tags": ["frontend", "navigation", "content", "api"],
+    "title": "Portfolio v2 — full rebuild",
+    "body": "A ground-up rebuild into a multi-route React app: a custom navigation system, dedicated project detail pages (Pantone 14K, The Pintern, Virtual Simon), a live GitHub profile via the API, analytics, and a mobile-first responsive pass.",
     "highlights": [
-      "Project pages: Pantone 14K, The Pintern",
-      "Performance + layout refinements",
-      "Resume PDF published"
+      "Custom nav: routes, active states, scroll tracking, persisted location",
+      "Project detail pages — Pantone 14K, The Pintern, Virtual Simon",
+      "Live GitHub profile + repos via the GitHub API",
+      "Mobile-first responsive layout + Google Analytics"
     ],
     "links": { "site": "https://v2.jessysiete.com" }
   },
   {
+    "id": "v1.1.0",
+    "version": "1.1.0",
+    "date": "2025-03-06",
+    "type": "improvement",
+    "tags": ["design", "frontend"],
+    "title": "Dark mode & brand refresh",
+    "body": "Added a light/dark theme toggle, a theme-responsive SVG logo, and refreshed the footer and resume.",
+    "highlights": [
+      "Light/dark mode toggle",
+      "Theme-responsive vector logo",
+      "Footer + resume updates"
+    ]
+  },
+  {
     "id": "v1.0.0",
     "version": "1.0.0",
-    "date": "2024-08-16",
+    "date": "2024-08-15",
     "type": "new-release",
     "tags": ["frontend"],
-    "title": "Portfolio v1",
-    "body": "The first version of jessysiete.com — a lightweight, responsive landing page built with Vite + React.",
+    "title": "Portfolio v1 — landing page",
+    "body": "The first version of jessysiete.com: a lightweight, responsive single-page landing site built with Vite + React, deployed on Heroku.",
     "highlights": [
       "Responsive single-page landing",
       "Vite + React foundation",

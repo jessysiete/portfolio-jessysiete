@@ -122,3 +122,15 @@ overflow-y: 0px;
   padding-top: var(--space-lg);
   margin: var(--space-lg) auto 0;
 }
+
+/* Empty state when filters match nothing (JS7-502) */
+.changelog-empty {
+  margin: 0;
+  padding: var(--space-xl);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}

@@ -687,6 +687,17 @@ There are currently **9 separate card components** (3 CaseStudy + 3 Project + 3 
 
 > **Goal:** Build a working changelog that filters, displays entries from data, and serves as a portfolio piece demonstrating product thinking.
 
+> [!NOTE]
+> **Changelog conventions (set 2026-12-01).** Entries follow semver `MAJOR.MINOR.PATCH`; the **version number shows magnitude**, the **colored `type` pill shows nature**:
+>
+> | Type | Version bump | Example | `View` link? |
+> |:-----|:-------------|:--------|:------------:|
+> | `new-release` | MAJOR / MINOR (`.0`) | `2.0.0`, `3.0.0-beta.1` | ✅ to the live/archived site |
+> | `improvement` | MINOR (`.0`) | `2.2.0` | ❌ (inherits its release's site) |
+> | `fix` | **PATCH (`X.Y.Z`, Z≥1)** | `2.0.1`, `2.2.1` | ❌ |
+>
+> So bugs/fixes always carry a patch digit, and the `View ↗` link appears only on new releases (enforced in `ChangelogEntry`). Improvements/fixes sit under their parent release in the date-sorted list.
+
 ---
 
 <details>
@@ -733,13 +744,13 @@ The ChangelogPage currently renders **widget cards** (Project1, Project2, Projec
 **Acceptance Criteria**
 
 - [x] Fix `changelog.json` — valid JSON, template comments removed, one consistent schema
-- [x] Populate with real entries — **7** entries, v1.0.0 → v3.0.0-beta.2
+- [x] Populate with real entries — **9** entries, v1.0.0 → v3.0.0-beta.2, reconciled against git history (author dates; `v2.0.0` tag)
 - [x] Create `<ChangelogEntry>` component to render a single entry
 - [x] ChangelogPage maps over data and renders entries (no more placeholder)
 - [x] Entries display: version badge, date, type tag, title, body, highlights (+ tags, optional link)
 - [x] Entries sorted by date descending
 
-> **✅ Delivered (2026-12-01).** `changelog.json` rewritten as valid JSON on one `{id, version, date, type, tags, title, body, highlights, links}` contract; new tokenized `<ChangelogEntry>` (mono version badge, colored type pill, date, highlights, tag pills); `ChangelogPage` imports + sorts + maps. New test asserts entries render and the placeholder is gone (7/7). **Note:** filter wiring is **JS7-502** (the filter UI is still a no-op), and the ChangelogFilters tags/RSS/X links are still GitHub defaults. ⚠️ The **v3.0.0-alpha.1/.2 dates (2026-04-15 / 2026-05-20) and the v1.0.0 date are estimates** — confirm before publishing.
+> **✅ Delivered (2026-12-01).** `changelog.json` rewritten as valid JSON on one `{id, version, date, type, tags, title, body, highlights, links}` contract; new tokenized `<ChangelogEntry>` (mono version badge, colored type pill, date, highlights, tag pills); `ChangelogPage` imports + sorts + maps. Test asserts entries render and the placeholder is gone. **Reconciled 2026-12-01** against the repo's git history: dropped the two invented `3.0.0-alpha.*` entries, replaced the invented `2.0.1` with the real `2.1.1`, added `2.1.0`/`1.1.0`, enriched `2.0.0`, and fixed the `2.2.0` date — one clean semver chain v1.0.0 → v3.0.0-beta.2 (derivation in `CHANGELOG_ALT.md`).
 
 </details>
 
@@ -757,7 +768,7 @@ The ChangelogPage currently renders **widget cards** (Project1, Project2, Projec
 | **Story Points** | `3` |
 | **Component** | `src/pages/ChangelogPage/`, `src/components/ChangelogFilters/` |
 | **Sprint** | Phase 2 |
-| **Status** | `📋 To Do` |
+| **Status** | `✅ Done` (2026-12-01) |
 | **Blocked By** | JS7-501 |
 
 **Description**
@@ -781,11 +792,13 @@ The `ChangelogFilters` component is fully built with type buttons, tag dialog, o
   | `accessibility` | Accessibility |
   | `performance` | Performance |
 
-- [ ] Lift filter state to `ChangelogPage`
-- [ ] Filter entries by `type` (all / new-releases / improvements / fixes)
-- [ ] Filter entries by `tags` with `or` / `and` operator support
-- [ ] Show "No entries match" empty state
-- [ ] Replace GitHub RSS/Twitter links with portfolio-relevant actions
+- [x] Lift filter state to `ChangelogPage`
+- [x] Filter entries by `type` (all / new-releases / improvements / fixes)
+- [x] Filter entries by `tags` with `or` / `and` operator support
+- [x] Show "No entries match" empty state
+- [x] Replace GitHub RSS/Twitter links with portfolio-relevant actions
+
+> **✅ Delivered (2026-12-01).** Filter state lifted to `ChangelogPage`; `ChangelogFilters.onChange` now drives a `useMemo` filter (type-key → entry-type map, plus `or`/`and` tag matching) with a "No entries match" empty state. The selectable tag set is **derived from the entries** (so every filter resolves), labelled from the portfolio list. GitHub defaults replaced: the X link is now a configurable `followLink` (→ GitHub profile) and `rssUrl` points at the portfolio feed. New test clicks a type filter and asserts the empty state (8/8). **Note:** the "Copy RSS feed URL" button copies `…/changelog.xml`, which **JS7-503 still needs to generate**; and per JS7-703 the type-filter row is `overflow: hidden` on mobile (needs `auto`).
 
 </details>
 
@@ -1419,8 +1432,8 @@ Every ticket is **done** when:
 | JS7-401 | IA | 3 | 🔴 | 1 | `✅ Done` |
 | JS7-402 | IA | 5 | 🟡 | 1 | `✅ Done` |
 | JS7-501 | Changelog | 5 | 🔴 | 2 | `✅ Done` |
-| JS7-502 | Changelog | 3 | 🟡 | 2 | `📋 To Do` ← **next** |
-| JS7-503 | Changelog | 2 | 🟢 | 2 | `📋 To Do` |
+| JS7-502 | Changelog | 3 | 🟡 | 2 | `✅ Done` |
+| JS7-503 | Changelog | 2 | 🟢 | 2 | `📋 To Do` ← **next** |
 | JS7-601 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
 | JS7-602 | Backend | 8 | 🟡 | 3 | `📋 To Do` |
 | JS7-603 | Backend | 5 | 🟢 | 3 | `📋 To Do` |
@@ -1433,8 +1446,8 @@ Every ticket is **done** when:
 | JS7-107 | Security | 2 | 🟢 | 3 | `📋 To Do` |
 
 **Total:** 26 tickets | **96 story points** | 5 epics-in-flight (EPIC-01→08) · 4 phases
-**Completed:** 16 tickets · 58 pts (60%) · EPIC-07 styling · JS7-104/105 · JS7-401 IA · JS7-501 changelog
-**Remaining:** 10 tickets · 38 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog JS7-502/503 (5) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
+**Completed:** 17 tickets · 61 pts (64%) · EPIC-07 styling · JS7-104/105 · JS7-401 IA · JS7-501/502 changelog
+**Remaining:** 9 tickets · 35 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Changelog JS7-503 RSS (2) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
 
 > [!IMPORTANT]
 > The 2026-12-01 audit added 3 tickets (JS7-106, JS7-107, JS7-204) and 4 findings (#13–16). **JS7-106 is a release blocker** — treat the exposed PAT as compromised and rotate it before anything else.

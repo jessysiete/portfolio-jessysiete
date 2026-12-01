@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen, within, fireEvent } from "@testing-library/react";
 import App from './pages/App/App';
 import { renderWithRouter } from "./test-utils";
 import { CASE_STUDIES } from "./data/work";
@@ -39,6 +39,23 @@ describe("App routing", () => {
       screen.getByRole("heading", { name: "The Workspace Design System" })
     ).toBeInTheDocument();
     expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
+  });
+
+  // JS7-502: the type filter narrows the rendered entries.
+  test("changelog type filter narrows entries", async () => {
+    renderWithRouter(<App />, { route: "/changelog" });
+    expect(
+      screen.getByRole("heading", { name: "The Workspace Design System" })
+    ).toBeInTheDocument();
+
+    // Filtering to Fixes shows only fix-type entries.
+    fireEvent.click(screen.getByRole("button", { name: /fixes/i }));
+    expect(
+      await screen.findByRole("heading", { name: "Security & reliability patch" })
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "The Workspace Design System" })
+    ).not.toBeInTheDocument();
   });
 
   // Guard against drift between the card data and the detail content.
