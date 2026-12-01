@@ -19,12 +19,12 @@
 > [!NOTE]
 > This document serves as the single source of truth for the **V3 portfolio overhaul**. Each work item is structured as a draft Jira ticket — ready to be imported into a project board or referenced in the site's own changelog. Updated **2026-12-01** (full audit).
 >
-> **Latest:** EPIC-07 (Styling System Refresh) is complete. The design-token architecture (JS7-701), the full component migration (JS7-702), and a new browsable design-system reference + Figma tokens (JS7-704) have shipped on `v3`. The design library now also lives in-repo at `design-library/`.
+> **Shipped 2026-12-01 (this session):** 🔐 **EPIC-08 security (JS7-106)** — exposed GitHub PAT removed from the client, revoked, and both Heroku apps redeployed token-free. ✅ **EPIC-05 Changelog** complete (JS7-501 data/rendering · 502 filters · 503 RSS). 🗂 **JS7-401 IA split** (Case Studies `/case-studies/*` vs Builds `/builds/*`) + **JS7-104** real case-study pages. 🧹 **JS7-105** cleanup. The changelog was also reconciled against git history (9 entries, clean semver).
 >
-> **Next up:** 🔥 **EPIC-08 — Security & Hardening (JS7-106)** jumps the queue: a GitHub Personal Access Token is baked into the client bundle and served to every visitor. **Rotate the token now**, then: 🎯 **EPIC-05 — Changelog System** (JS7-501 → 502 → 503), the JS7-703 responsive pass, and the Phase 3 backend.
+> **Next up:** finish the **content** (JS7-403 — flesh out the three case studies; the Global Marketing one is a WIP draft with placeholders), the **JS7-703** responsive pass, cleanup (**JS7-204**, **JS7-705**), then **Phase 3 backend (EPIC-06)** and **launch (EPIC-09)** — deploy v3 to `jessysiete.com` and move the current site to `v2.jessysiete.com`.
 
-> [!CAUTION]
-> **🔓 Secret exposed in production.** `src/pages/GitHubProfileSection/GitHubProfileSection.jsx` reads a GitHub PAT via `import.meta.env.VITE_GITHUB_API_KEY`. Vite **inlines every `VITE_`-prefixed variable into the client bundle at build time** — the token string is literally present in the shipped `dist/assets/index-*.js` and sent in an `Authorization: Bearer` header the browser can read. Anyone can extract it from view-source. **Action:** revoke/rotate the PAT immediately, then fix per **JS7-106**. (Note: the public GitHub user/repo endpoints this page hits don't require a token at all.)
+> [!NOTE]
+> **🔐 Security resolved (JS7-106, 2026-12-01).** The GitHub PAT that was inlined into the client bundle (via a `VITE_`-prefixed var) has been removed from the code, revoked by the owner, and purged from production — `jessysiete` (main) and `jessysiete-v2` (v2) were redeployed token-free with the build-time var unset. The profile section now uses unauthenticated public endpoints. Baseline guardrails to prevent recurrence are tracked in **JS7-107**.
 
 ---
 
@@ -41,7 +41,8 @@
   - [EPIC-05: Changelog System](#epic-05--changelog-system)
   - [EPIC-06: Admin & Full-Stack Expansion](#epic-06--admin--full-stack-expansion)
   - [EPIC-07: Styling System Refresh](#epic-07--styling-system-refresh)
-  - [EPIC-08: Security & Hardening](#epic-08--security--hardening) 🔴
+  - [EPIC-08: Security & Hardening](#epic-08--security--hardening) ✅
+  - [EPIC-09: Launch & Deployment](#epic-09--launch--deployment)
 - [Dependency Graph](#-dependency-graph)
 - [Definition of Done](#-definition-of-done)
 - [Changelog Draft Entries](#-changelog-draft-entries)
@@ -67,7 +68,7 @@ jessysiete.com (v3)
 ├── Frontend ─────── React 18 + Vite 6 + React Router 7
 ├── Styling ──────── Design tokens ✅ src/styles/tokens.css + DTCG tokens.json (Figma)
 ├── Data ─────────── Local JSON (→ API / CMS in Phase 3)
-├── API Layer ────── GitHub REST via raw fetch ⚠️ token in client (JS7-106) (→ Express/Node backend)
+├── API Layer ────── GitHub REST via raw fetch (public, unauthenticated — JS7-106 ✅) (→ Express/Node backend)
 ├── Hosting ──────── Static (→ Full-stack deploy target TBD)
 └── Theme ────────── Light/Dark with CSS custom properties
 ```
@@ -91,7 +92,7 @@ src/
 │   │   └── App.css                    # @import tokens.css; legacy vars bridged
 │   ├── Home/HomePage.jsx              # Single-page scroll (Hero→Projects→Widgets→About→Changelog)
 │   ├── HeroSection/HeroSection.jsx    # Positioning + categorized skills
-│   ├── GitHubProfileSection/          # ⚠️ Live GitHub profile (raw fetch, token in Bearer header — JS7-106)
+│   ├── GitHubProfileSection/          # Live GitHub profile (raw fetch, public endpoints — no token, JS7-106 ✅)
 │   ├── AboutSection/                  # ✨ Wraps the GitHub section — also mounted at /about route
 │   ├── ProjectsPage/ProjectsPage.jsx  # Case study WorkCards (hrefs 404 — JS7-104)
 │   ├── WidgetsPage/WidgetsPage.jsx    # Widget WorkCards
@@ -158,7 +159,7 @@ PORTFOLIO_CONTEXT.MD                   # ✨ Positioning/brief handoff from plan
 | 16 | Detail pages `import` images from `public/` (`../../../../public/...`) — Vite anti-pattern; `public/` assets should be referenced by URL | `Low` | JS7-105 |
 
 > [!NOTE]
-> Findings 1–9 resolved (Phases 0–1). **#10 (JS7-501 changelog), #11 (JS7-104), #12 (JS7-105) now fixed**; **#13 (JS7-106) code-complete** (pending token rotation + redeploy); **#14 & #16 fixed** under JS7-105. Still open: **#15** (About section/observer — JS7-204), plus the JS7-502 filter wiring.
+> Findings 1–9 resolved (Phases 0–1). **#10–14 and #16 all fixed** (JS7-501/104/105/106); **#13 (JS7-106) fully resolved** — PAT revoked and both apps redeployed token-free. Still open: **#15** (About section/observer — JS7-204).
 
 ---
 
@@ -678,6 +679,37 @@ There are currently **9 separate card components** (3 CaseStudy + 3 Project + 3 
 - [ ] Card data extracted to JSON or JS config file
 - [ ] Grid layouts consume the same component
 - [ ] Old individual card components deleted after migration
+
+</details>
+
+---
+
+<details>
+<summary><strong>JS7-403</strong> | 🔴 High | Case Study Content & Visuals | <code>5 pts</code></summary>
+
+#### JS7-403: Finalize the three case studies
+
+| Field | Value |
+|:------|:------|
+| **Type** | `✍️ Content` |
+| **Priority** | `🔴 High` |
+| **Story Points** | `5` |
+| **Component** | `src/data/caseStudies.js`, `src/pages/CaseStudyPage/` |
+| **Sprint** | Phase 2 |
+| **Status** | `🟡 In Progress` |
+
+**Description**
+
+The three case-study pages exist and render (JS7-104), but the content is provisional. **Global Marketing Gap** is a WIP draft written from Jessica's own notes (TikTok marketplace launch) with inline `[[placeholder]]` markers and a draft banner; **Inbox→Insight** and **Source of Truth** are sanitized first drafts assembled from `PORTFOLIO_CONTEXT.MD` and need Jessica's real voice and numbers.
+
+**Acceptance Criteria**
+
+- [ ] Fill the Global Marketing Gap `[[placeholders]]` with real outcomes/metrics; remove the draft flag when done
+- [ ] Write real content for Inbox→Insight and Source of Truth (same Problem → Approach → Artifact → Outcome → Next shape)
+- [ ] Decide disclosure per `PORTFOLIO_CONTEXT.MD` — confirm what's OK to name (employer, internal systems); genericize the rest
+- [ ] Use only the defensible metrics; keep the fragile ones off (per the brief)
+- [ ] Add a lead visual / original mockup per case study (cards currently render a text-only focus block)
+- [ ] Confirm the estimated changelog dates while here (v1.1.0 ≈ 2025-03-06, etc.)
 
 </details>
 
@@ -1203,7 +1235,7 @@ The site toggles a **non-standard** `theme="dark"` attribute on `<html>`. `token
 | **Story Points** | `3` |
 | **Component** | `src/pages/GitHubProfileSection/GitHubProfileSection.jsx`, `.env`, build/deploy |
 | **Sprint** | Phase 2 (immediate) |
-| **Status** | `🟡 Code complete` — **release blocker**: 2 MANUAL steps left (rotate PAT + redeploy) |
+| **Status** | `✅ Done` (2026-12-01) |
 
 **Description**
 
@@ -1216,8 +1248,8 @@ Phases 0–2 reviews were scoped to routing, dead code, IA, the changelog, and t
 **Acceptance Criteria**
 
 - [x] Remove `VITE_GITHUB_API_KEY` from the client: the public `GET /users/:u` and `/users/:u/repos` endpoints work **unauthenticated** — dropped the `Authorization` header entirely and added `loading`/`error` states + rate-limit (60/hr) handling and an `AbortController`. *(Also removed a re-introduced `const GITHUB_API_KEY = import.meta.env.VITE_GITHUB_API_KEY` line — any reference to that var re-inlines the token even when unused.)*
-- [ ] 🔴 **MANUAL — Rotate/revoke the exposed PAT** (assume compromised). ⚠️ **The code no longer uses the token, but any already-deployed `dist/` still contains it — rotation + a fresh redeploy are both required to actually close the leak**
-- [ ] 🔴 **MANUAL — Redeploy** the freshly-built, token-free bundle (do with rotation, as one action)
+- [x] **Rotated/revoked the exposed PAT** — deleted by the owner (2026-12-01); the copy in any prior bundle is now a dead string
+- [x] **Redeployed** the token-free build — `jessysiete` app (main → jessysiete.com) force-pushed to Heroku with `VITE_GITHUB_API_KEY` unset; `jessysiete-v2` app patched via the `v2` branch hotfix
 - [ ] *(Optional / future)* If an authenticated/higher-rate call is ever needed, proxy it through the Phase-3 backend (JS7-601) so the token stays server-side; never expose it with a `VITE_` prefix
 - [x] Confirm no secret remains in a fresh `dist/` build — rebuilt and grepped: **0** token prefixes, **0** `VITE_`/`GITHUB_API_KEY` refs, **0** `Authorization`/`Bearer`, **0** `CLIENT_SECRET`
 - [x] Audit `.env` for other secrets (`CLIENT_SECRET` is **not** `VITE_`-prefixed → never reaches the client, confirmed absent from the bundle); dropped now-unused `@octokit/rest` + `dotenv` (and the `"24"`/`"node"` junk — JS7-105), lockfile updated (`removed 19 packages`)
@@ -1225,7 +1257,7 @@ Phases 0–2 reviews were scoped to routing, dead code, IA, the changelog, and t
 - [x] **Style the new loading state** — added a tokenized `.gh-loading` rule (mono, muted, `prefers-reduced-motion`-guarded pulse) to `GitHubProfileSection.css`; the error path reuses `.gh-no-profile`
 - [x] `npm run build` + `npm test` pass (2/2). Fixed two **pre-existing** test gaps found en route (see note)
 
-> **✅ Code + verification delivered (2026-12-01); two MANUAL steps remain (rotate + redeploy).** The drafted fix is in `GitHubProfileSection.jsx`; the bundle is proven clean locally. Until the live site is rebuilt from this code **and** the PAT is rotated, the deployed leak stands.
+> **✅ Resolved (2026-12-01).** Client code no longer references the token (unauthenticated public fetch with loading/error states); the PAT was revoked by the owner; and both Heroku apps were redeployed token-free with `VITE_GITHUB_API_KEY` unset. Fresh-bundle grep confirms no token / `VITE_` / `Bearer` / `CLIENT_SECRET`. The fix shipped on `v3`, `main`, and `v2`.
 >
 > **Pre-existing test gaps fixed to meet DoD (unrelated to the secret, really JS7-201 Nav drift):** jsdom lacks `IntersectionObserver` → added a stub in `setupTests.js`; and `getByRole("navigation")` was ambiguous now that the page has 3 nav landmarks → gave the sidebar `aria-label="Primary"` (an a11y win for distinct landmark names) and scoped the test to it.
 
@@ -1262,6 +1294,43 @@ Add lightweight guardrails so a credential can't silently ship again. Pairs natu
 
 ---
 
+### EPIC-09 — Launch & Deployment
+
+> **Goal:** Ship v3 to production. Move the current live portfolio to `v2.jessysiete.com` and deploy the v3 build to `jessysiete.com`, cleanly and reversibly.
+
+---
+
+<details>
+<summary><strong>JS7-901</strong> | 🟡 Medium | Deploy v3 + Domain Repoint | <code>3 pts</code></summary>
+
+#### JS7-901: Promote v3 to production
+
+| Field | Value |
+|:------|:------|
+| **Type** | `🔧 DevOps` |
+| **Priority** | `🟡 Medium` |
+| **Story Points** | `3` |
+| **Component** | Heroku apps, DNS, `src/data/changelog.json` |
+| **Sprint** | Phase 4 |
+| **Status** | `📋 To Do` |
+
+**Description**
+
+Two Heroku apps already exist: `jessysiete` (→ `jessysiete.com`, currently the v2-era site) and `jessysiete-v2` (→ `v2.jessysiete.com`, the archive). Promote v3 without downtime or losing the archived site.
+
+**Acceptance Criteria**
+
+- [ ] Point `v2.jessysiete.com` at the archived current site (`jessysiete-v2` app) and verify it serves the pre-v3 build
+- [ ] Deploy the `v3` branch to the `jessysiete` app (`jessysiete.com`); confirm build runs the RSS `prebuild`
+- [ ] Add `links.site` to the v3 changelog entries (beta.1/beta.2) once v3 is live, so they show a `View` link
+- [ ] Smoke-test production: routes + redirects, `/changelog.xml` reachable, GitHub section loads, no console errors
+- [ ] Confirm no secret in the production bundle (view-source grep for token prefixes)
+- [ ] Update the `v1`/`v2` links if the archive URLs change
+
+</details>
+
+---
+
 ## 🔗 Dependency Graph
 
 ```mermaid
@@ -1287,9 +1356,8 @@ graph TD
 ```
 
 > [!TIP]
-> **Done:** Phases 0–1, plus EPIC-07 styling (JS7-701, JS7-702, JS7-704).
-> **Do first (blocker):** 🔴 **JS7-106** — rotate the leaked PAT and strip it from the client.
-> **Then:** JS7-104 (nav + card route 404s) → JS7-501 → JS7-502 → JS7-503 (Changelog System) → JS7-703 (responsive) → Phase 3: JS7-601 → JS7-602 → JS7-603 → JS7-107. Pick up JS7-105 / JS7-204 / JS7-705 as cleanup whenever.
+> **Done:** Phases 0–1, EPIC-07 styling, EPIC-05 changelog (JS7-501/502/503), EPIC-08 security (JS7-106), JS7-104/105/401.
+> **Next order:** **JS7-403** (case-study content) → **JS7-703** (responsive) → cleanup JS7-204 / JS7-705 → Phase 3 backend (JS7-601 → 602 → 603 → 107) → **JS7-901** launch (deploy v3 + domain repoint).
 
 ---
 
@@ -1433,6 +1501,7 @@ Every ticket is **done** when:
 | JS7-302 | Homepage | 3 | 🟡 | 1 | `✅ Done` |
 | JS7-401 | IA | 3 | 🔴 | 1 | `✅ Done` |
 | JS7-402 | IA | 5 | 🟡 | 1 | `✅ Done` |
+| JS7-403 | IA | 5 | 🔴 | 2 | `🟡 In Progress` |
 | JS7-501 | Changelog | 5 | 🔴 | 2 | `✅ Done` |
 | JS7-502 | Changelog | 3 | 🟡 | 2 | `✅ Done` |
 | JS7-503 | Changelog | 2 | 🟢 | 2 | `✅ Done` |
@@ -1444,15 +1513,16 @@ Every ticket is **done** when:
 | JS7-703 | Styling | 3 | 🟢 | 2 | `🟡 In Progress` |
 | JS7-704 | Styling | 5 | 🟡 | 2 | `✅ Done` |
 | JS7-705 | Styling | 2 | 🟢 | 2 | `📋 To Do` |
-| JS7-106 | **Security** | 3 | 🔴 | 2 | `🟡 Code complete` ← rotate + redeploy |
+| JS7-106 | **Security** | 3 | 🔴 | 2 | `✅ Done` |
 | JS7-107 | Security | 2 | 🟢 | 3 | `📋 To Do` |
+| JS7-901 | Launch | 3 | 🟡 | 4 | `📋 To Do` |
 
-**Total:** 26 tickets | **96 story points** | 5 epics-in-flight (EPIC-01→08) · 4 phases
-**Completed:** 18 tickets · 63 pts (66%) · EPIC-07 styling · JS7-104/105 · JS7-401 IA · **EPIC-05 changelog complete (501/502/503)**
-**Remaining:** 8 tickets · 33 pts — 🔴 Security (JS7-106 code-complete pending rotate+redeploy, JS7-107 = 5) · Backend (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4)
+**Total:** 28 tickets | **104 story points** | EPIC-01→09 · 4 phases
+**Completed:** 19 tickets · 66 pts (63%) · EPIC-05 changelog · EPIC-08 security (JS7-106) · JS7-104/105/401 · EPIC-07 styling
+**Remaining:** 9 tickets · 38 pts — Content JS7-403 (5) · Security JS7-107 (2) · Backend EPIC-06 (21) · responsive JS7-703 (3) · cleanup JS7-204/705 (4) · launch JS7-901 (3)
 
 > [!IMPORTANT]
-> The 2026-12-01 audit added 3 tickets (JS7-106, JS7-107, JS7-204) and 4 findings (#13–16). **JS7-106 is a release blocker** — treat the exposed PAT as compromised and rotate it before anything else.
+> **2026-12-01 session:** EPIC-05 (changelog) and EPIC-08 security (JS7-106) completed; JS7-104/105/401 shipped. Two new tickets added — **JS7-403** (case-study content, in progress) and **JS7-901** (deploy v3 + domain repoint). The security release-blocker is cleared: PAT revoked and production redeployed token-free.
 
 ---
 
